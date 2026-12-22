@@ -1,0 +1,8 @@
+{
+  "name": "DRCK EVENTO",
+  "description": "**DRCK EVENTO** es una plataforma web profesional e interactiva diseñada para la gestión, reproducción, edición y mezcla de música en tiempo real. Ofrece una experiencia DJ directamente desde el navegador, con dos decks independientes, controles avanzados de audio, AutoMix inteligente, efectos profesionales y herramientas de edición musical.\n\nEstá diseñada para DJs, organizadores de eventos y amantes de la música que buscan crear mezclas continuas, realizar transiciones fluidas y controlar sus sesiones musicales desde una interfaz moderna, intuitiva y potente.\n\nSu objetivo es convertir el navegador en una auténtica cabina DJ digital, combinando tecnología, creatividad y control de audio en una sola plataforma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,720 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    // Only allow ':' where app track/record IDs legitimately contain prefixes (localMeta, automixEdits, driveSyncRecords)
+    function isValidTrackId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_:-]+$');
+    }
+
+    // System-protected playlists that must never be deleted via client SDK
+    function isProtectedSystemPlaylist(playlistId) {
+      return playlistId in ['pl-liked'];
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn()
+        && ('email_verified' in request.auth.token)
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAllowedEmail() {
+      return isVerified()
+        && ('email' in request.auth.token)
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() in [
+          'you222029@gmail.com',
+          'rusoakino@gmail.com',
+          'beivicruz159@gmail.com',
+          'yanep721@gmail.com',
+          'gugup4087@gmail.com',
+          'psusu159@gmail.com',
+          'sensigamer158@gmail.com',
+          'yakelin15963@gmail.com',
+          'yulisaaveizaga@gmail.com',
+          'fonsifc258@gmail.com',
+          'lilianafc258@gmail.com',
+          'rrrayan369@gmail.com',
+          'ruislino159@gmail.com',
+          'sintiachoke159@gmail.com',
+          'hanelinguzma147@gmail.com'
+        ];
+    }
+
+    function isOwner(userId) {
+      return isAllowedEmail() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified()
+        && ('email' in request.auth.token)
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() in [
+          'yanep721@gmail.com',
+          'gugup4087@gmail.com'
+        ];
+    }
+
+    function isValidAccessConfig(data) {
+      return data.locked is bool
+        && data.requireAllowlist is bool
+        && isValidOptionalString(data, 'lockMessage', 240)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAccessUser(data) {
+      return data.emailLower is string
+        && data.emailLower.size() >= 3
+        && data.emailLower.size() <= 254
+        && isValidOptionalString(data, 'label', 80)
+        && data.status is string
+        && (data.status == 'allowed' || data.status == 'blocked')
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidOptionalString(data, 'displayName', 120)
+        && isValidOptionalString(data, 'photoUrl', 512)
+        && data.language is string
+        && (data.language == 'es' || data.language == 'en')
+        && data.compactRows is bool
+        && data.crossfadeSeconds is number
+        && data.crossfadeSeconds >= 0
+        && data.crossfadeSeconds <= 32
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStringList(listVal, maxItems, maxElemLen) {
+      return listVal is list
+        && listVal.size() <= maxItems
+        && (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= maxElemLen));
+    }
+
+    function isValidLocalTrackMeta(data, userId, trackId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.trackId is string
+        && data.trackId == trackId
+        && isValidTrackId(data.trackId)
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 200
+        && data.artist is string
+        && data.artist.size() >= 1
+        && data.artist.size() <= 200
+        && isValidOptionalString(data, 'album', 200)
+        && data.fileName is string
+        && data.fileName.size() >= 1
+        && data.fileName.size() <= 240
+        && data.mimeType is string
+        && data.mimeType.size() >= 1
+        && data.mimeType.size() <= 100
+        && data.sizeBytes is number
+        && data.sizeBytes >= 0
+        && data.durationMs is number
+        && data.durationMs >= 0
+        && (!('tags' in data) || isValidStringList(data.tags, 12, 40))
+        && isValidOptionalString(data, 'artistImageUrl', 512)
+        && data.liked is bool
+        && data.addedAt is string
+        && data.addedAt.size() >= 1
+        && data.addedAt.size() <= 64
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLocalPlaylist(data, userId, playlistId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.playlistId is string
+        && data.playlistId == playlistId
+        && isValidId(data.playlistId)
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && isValidOptionalString(data, 'description', 300)
+        && isValidStringList(data.trackIds, 100, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlayHistoryEntry(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.trackId is string
+        && data.trackId.size() >= 1
+        && data.trackId.size() <= 128
+        && data.name is string
+        && data.name.size() <= 200
+        && data.artist is string
+        && data.artist.size() <= 200
+        && data.source is string
+        && (data.source == 'local' || data.source == 'drive')
+        && isValidOptionalString(data, 'coverUrl', 512)
+        && data.durationMs is number
+        && data.durationMs >= 0
+        && data.playedAt is timestamp;
+    }
+
+    function isValidOptionalNumber(data, key, minVal, maxVal) {
+      return !(key in data) || (data[key] is number && data[key] >= minVal && data[key] <= maxVal);
+    }
+
+    function isValidAudioCatalogEntry(data, userId, entryId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.entryId is string
+        && data.entryId == entryId
+        && isValidId(data.entryId)
+        && data.fileName is string
+        && data.fileName.size() >= 1
+        && data.fileName.size() <= 240
+        && data.sizeBytes is number
+        && data.sizeBytes >= 0
+        && isValidOptionalString(data, 'title', 200)
+        && isValidOptionalString(data, 'artist', 200)
+        && isValidOptionalString(data, 'album', 200)
+        && isValidOptionalString(data, 'genre', 80)
+        && isValidOptionalString(data, 'format', 24)
+        && isValidOptionalNumber(data, 'durationSec', 0, 86400)
+        && isValidOptionalNumber(data, 'sampleRate', 0, 384000)
+        && isValidOptionalNumber(data, 'channels', 1, 16)
+        && isValidOptionalNumber(data, 'bitDepth', 0, 64)
+        && isValidOptionalNumber(data, 'peakDbfs', -120, 48)
+        && isValidOptionalNumber(data, 'truePeakDbfs', -120, 48)
+        && isValidOptionalNumber(data, 'rmsDbfs', -120, 48)
+        && isValidOptionalNumber(data, 'crestFactorDb', 0, 120)
+        && isValidOptionalNumber(data, 'clippingPercent', 0, 100)
+        && (!('clippingProbable' in data) || data.clippingProbable is bool)
+        && isValidOptionalNumber(data, 'bpm', 20, 320)
+        && isValidOptionalString(data, 'musicalKey', 24)
+        && isValidOptionalString(data, 'camelot', 8)
+        && isValidOptionalNumber(data, 'energy', 0, 1)
+        && isValidOptionalNumber(data, 'valence', 0, 1)
+        && isValidOptionalNumber(data, 'rhythmScore', 0, 1)
+        && (!('mood' in data) || (data.mood is string && data.mood in ['fiesta', 'alegre', 'ritmo', 'triste', 'chill']))
+        && isValidOptionalNumber(data, 'cueSec', 0, 86400)
+        && isValidOptionalNumber(data, 'outroEndSec', 0, 86400)
+        && data.analyzedAt is string
+        && data.analyzedAt.size() >= 1
+        && data.analyzedAt.size() <= 64
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAutomixEdit(data, userId, editId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.trackId is string
+        && data.trackId == editId
+        && isValidTrackId(data.trackId)
+        && data.trimStartSec is number
+        && data.trimStartSec >= 0
+        && data.trimStartSec <= 86400
+        && isValidOptionalNumber(data, 'trimEndSec', 0, 86400)
+        && isValidOptionalNumber(data, 'mixOffsetSec', -120, 120)
+        && isValidOptionalNumber(data, 'fadeInSec', 0, 60)
+        && isValidOptionalNumber(data, 'fadeOutSec', 0, 60)
+        && data.cues is list
+        && data.cues.size() <= 32
+        && (data.cues.size() == 0 || data.cues[0] is map)
+        && data.splits is list
+        && data.splits.size() <= 64
+        && (data.splits.size() == 0 || data.splits[0] is number)
+        && data.mutedRegions is list
+        && data.mutedRegions.size() <= 32
+        && (data.mutedRegions.size() == 0 || data.mutedRegions[0] is map)
+        && isValidOptionalNumber(data, 'loopStartSec', 0, 86400)
+        && isValidOptionalNumber(data, 'loopEndSec', 0, 86400)
+        && data.loopEnabled is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlaybackState(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidOptionalString(data, 'lastTrackId', 128)
+        && data.lastPositionMs is number
+        && data.lastPositionMs >= 0
+        && data.lastPositionMs <= 86400000
+        && isValidStringList(data.queueTrackIds, 200, 128)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDriveConfig(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.folderIds is map
+        && data.folderIds.size() <= 32
+        && isValidOptionalString(data, 'accountEmail', 254)
+        && data.autoBackupEnabled is bool
+        && data.onSaveProject is bool
+        && data.intervalMinutes is number
+        && data.intervalMinutes >= 5
+        && data.intervalMinutes <= 1440
+        && isValidStringList(data.includedFolders, 20, 40)
+        && data.includeAudio is bool
+        && data.includeVideo is bool
+        && data.includeImages is bool
+        && data.includeProjects is bool
+        && data.maxVersions is number
+        && data.maxVersions >= 1
+        && data.maxVersions <= 100
+        && isValidOptionalString(data, 'lastBackupAt', 64)
+        && isValidOptionalString(data, 'lastSyncAt', 64)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDriveSyncRecord(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.localId is string
+        && data.localId.size() >= 1
+        && data.localId.size() <= 128
+        && data.driveFileId is string
+        && data.driveFileId.size() >= 1
+        && data.driveFileId.size() <= 128
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 240
+        && data.mimeType is string
+        && data.mimeType.size() >= 1
+        && data.mimeType.size() <= 120
+        && data.folderKey is string
+        && data.folderKey.size() >= 1
+        && data.folderKey.size() <= 40
+        && data.sizeBytes is number
+        && data.sizeBytes >= 0
+        && data.sizeBytes <= 536870912000
+        && data.modifiedAt is string
+        && data.modifiedAt.size() >= 1
+        && data.modifiedAt.size() <= 64
+        && isValidOptionalString(data, 'contentHash', 128)
+        && data.version is number
+        && data.version >= 1
+        && data.version <= 100000
+        && data.syncState is string
+        && data.syncState in ['synced', 'pending', 'uploading', 'conflict', 'error']
+        && isValidOptionalString(data, 'lastBackupAt', 64)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDriveBackup(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.driveFileId is string
+        && data.driveFileId.size() >= 1
+        && data.driveFileId.size() <= 128
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 240
+        && data.kind is string
+        && (data.kind == 'automatic' || data.kind == 'manual')
+        && data.sizeBytes is number
+        && data.sizeBytes >= 0
+        && data.sizeBytes <= 536870912000
+        && data.version is number
+        && data.version >= 1
+        && data.version <= 100000
+        && data.itemCount is number
+        && data.itemCount >= 0
+        && data.itemCount <= 1000000
+        && isValidOptionalString(data, 'contentHash', 128)
+        && data.createdAt is string
+        && data.createdAt.size() >= 1
+        && data.createdAt.size() <= 64
+        && data.updatedAt is timestamp;
+    }
+
+    // Owner-only user profile & playback preferences
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && incoming().keys().hasAll(['ownerId', 'language', 'compactRows', 'crossfadeSeconds', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'displayName', 'photoUrl', 'language', 'compactRows', 'crossfadeSeconds', 'createdAt', 'updatedAt'])
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'language', 'compactRows', 'crossfadeSeconds', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Synced local audio track metadata (no audio blobs)
+      match /localMeta/{trackId} {
+        allow get: if isValidId(userId) && isValidTrackId(trackId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidTrackId(trackId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll(['ownerId', 'trackId', 'name', 'artist', 'fileName', 'mimeType', 'sizeBytes', 'durationMs', 'liked', 'addedAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'trackId', 'name', 'artist', 'album', 'fileName', 'mimeType', 'sizeBytes', 'durationMs', 'tags', 'artistImageUrl', 'liked', 'addedAt', 'updatedAt'])
+          && isValidLocalTrackMeta(incoming(), userId, trackId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidTrackId(trackId)
+          && isOwner(userId)
+          && isValidLocalTrackMeta(incoming(), userId, trackId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().trackId == existing().trackId
+          && incoming().addedAt == existing().addedAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'artist', 'album', 'tags', 'artistImageUrl', 'liked', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidTrackId(trackId) && isOwner(userId);
+      }
+
+      // Synced custom local playlists
+      match /localPlaylists/{playlistId} {
+        allow get: if isValidId(userId) && isValidId(playlistId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(playlistId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll(['ownerId', 'playlistId', 'name', 'trackIds', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'playlistId', 'name', 'description', 'trackIds', 'createdAt', 'updatedAt'])
+          && isValidLocalPlaylist(incoming(), userId, playlistId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(playlistId)
+          && isOwner(userId)
+          && isValidLocalPlaylist(incoming(), userId, playlistId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().playlistId == existing().playlistId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'trackIds', 'updatedAt']);
+
+        allow delete: if isValidId(userId)
+          && isValidId(playlistId)
+          && isOwner(userId)
+          && !isProtectedSystemPlaylist(playlistId);
+      }
+
+      // Synced play history entries
+      match /playHistory/{entryId} {
+        allow get: if isValidId(userId) && isValidId(entryId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(entryId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll(['ownerId', 'trackId', 'name', 'artist', 'source', 'durationMs', 'playedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'trackId', 'name', 'artist', 'source', 'coverUrl', 'durationMs', 'playedAt'])
+          && isValidPlayHistoryEntry(incoming(), userId)
+          && incoming().playedAt == request.time;
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId) && isValidId(entryId) && isOwner(userId);
+      }
+
+      // Permanent owner-only analyzed audio fingerprint catalog (compact metrics only, no blobs)
+      match /audioCatalog/{entryId} {
+        allow get: if isValidId(userId) && isValidId(entryId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(entryId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll(['ownerId', 'entryId', 'fileName', 'sizeBytes', 'analyzedAt', 'updatedAt'])
+          && incoming().keys().hasOnly([
+            'ownerId', 'entryId', 'fileName', 'sizeBytes', 'title', 'artist', 'album', 'genre',
+            'format', 'durationSec', 'sampleRate', 'channels', 'bitDepth',
+            'peakDbfs', 'truePeakDbfs', 'rmsDbfs', 'crestFactorDb', 'clippingPercent', 'clippingProbable',
+            'bpm', 'musicalKey', 'camelot', 'energy', 'valence', 'rhythmScore', 'mood',
+            'cueSec', 'outroEndSec', 'analyzedAt', 'updatedAt'
+          ])
+          && isValidAudioCatalogEntry(incoming(), userId, entryId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(entryId)
+          && isOwner(userId)
+          && isValidAudioCatalogEntry(incoming(), userId, entryId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().entryId == existing().entryId
+          && incoming().fileName == existing().fileName
+          && incoming().sizeBytes == existing().sizeBytes
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'artist', 'album', 'genre',
+            'format', 'durationSec', 'sampleRate', 'channels', 'bitDepth',
+            'peakDbfs', 'truePeakDbfs', 'rmsDbfs', 'crestFactorDb', 'clippingPercent', 'clippingProbable',
+            'bpm', 'musicalKey', 'camelot', 'energy', 'valence', 'rhythmScore', 'mood',
+            'cueSec', 'outroEndSec', 'analyzedAt', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidId(entryId) && isOwner(userId);
+      }
+
+      // Synced non-destructive AutoMix edits & cue points (compact metadata only)
+      match /automixEdits/{editId} {
+        allow get: if isValidId(userId) && isValidTrackId(editId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidTrackId(editId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll(['ownerId', 'trackId', 'trimStartSec', 'cues', 'splits', 'mutedRegions', 'loopEnabled', 'updatedAt'])
+          && incoming().keys().hasOnly([
+            'ownerId', 'trackId', 'trimStartSec', 'trimEndSec', 'mixOffsetSec',
+            'fadeInSec', 'fadeOutSec', 'cues', 'splits', 'mutedRegions',
+            'loopStartSec', 'loopEndSec', 'loopEnabled', 'updatedAt'
+          ])
+          && isValidAutomixEdit(incoming(), userId, editId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidTrackId(editId)
+          && isOwner(userId)
+          && isValidAutomixEdit(incoming(), userId, editId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().trackId == existing().trackId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'trimStartSec', 'trimEndSec', 'mixOffsetSec',
+            'fadeInSec', 'fadeOutSec', 'cues', 'splits', 'mutedRegions',
+            'loopStartSec', 'loopEndSec', 'loopEnabled', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidTrackId(editId) && isOwner(userId);
+      }
+
+      // Single owner-only playback state document (fixed docId 'current')
+      match /playbackState/{stateId} {
+        allow get: if isValidId(userId) && stateId == 'current' && isOwner(userId);
+        allow list: if false;
+
+        allow create: if isValidId(userId)
+          && stateId == 'current'
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll(['ownerId', 'lastPositionMs', 'queueTrackIds', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'lastTrackId', 'lastPositionMs', 'queueTrackIds', 'updatedAt'])
+          && isValidPlaybackState(incoming(), userId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && stateId == 'current'
+          && isOwner(userId)
+          && isValidPlaybackState(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['lastTrackId', 'lastPositionMs', 'queueTrackIds', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && stateId == 'current' && isOwner(userId);
+      }
+
+      // Single owner-only Google Drive folder map & backup configuration (no tokens/blobs)
+      match /driveConfig/{configId} {
+        allow get: if isValidId(userId) && configId == 'default' && isOwner(userId);
+        allow list: if false;
+
+        allow create: if isValidId(userId)
+          && configId == 'default'
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll([
+            'ownerId', 'folderIds', 'autoBackupEnabled', 'onSaveProject',
+            'intervalMinutes', 'includedFolders', 'includeAudio', 'includeVideo',
+            'includeImages', 'includeProjects', 'maxVersions', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'ownerId', 'folderIds', 'accountEmail', 'autoBackupEnabled', 'onSaveProject',
+            'intervalMinutes', 'includedFolders', 'includeAudio', 'includeVideo',
+            'includeImages', 'includeProjects', 'maxVersions', 'lastBackupAt',
+            'lastSyncAt', 'updatedAt'
+          ])
+          && isValidDriveConfig(incoming(), userId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && configId == 'default'
+          && isOwner(userId)
+          && isValidDriveConfig(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'folderIds', 'accountEmail', 'autoBackupEnabled', 'onSaveProject',
+            'intervalMinutes', 'includedFolders', 'includeAudio', 'includeVideo',
+            'includeImages', 'includeProjects', 'maxVersions', 'lastBackupAt',
+            'lastSyncAt', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && configId == 'default' && isOwner(userId);
+      }
+
+      // Owner-only sync records mapping local items to Google Drive file IDs
+      match /driveSyncRecords/{recordId} {
+        allow get: if isValidId(userId) && isValidTrackId(recordId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidTrackId(recordId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll([
+            'ownerId', 'localId', 'driveFileId', 'name', 'mimeType', 'folderKey',
+            'sizeBytes', 'modifiedAt', 'version', 'syncState', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'ownerId', 'localId', 'driveFileId', 'name', 'mimeType', 'folderKey',
+            'sizeBytes', 'modifiedAt', 'contentHash', 'version', 'syncState',
+            'lastBackupAt', 'updatedAt'
+          ])
+          && isValidDriveSyncRecord(incoming(), userId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidTrackId(recordId)
+          && isOwner(userId)
+          && isValidDriveSyncRecord(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().localId == existing().localId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'driveFileId', 'name', 'mimeType', 'folderKey', 'sizeBytes',
+            'modifiedAt', 'contentHash', 'version', 'syncState', 'lastBackupAt',
+            'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidTrackId(recordId) && isOwner(userId);
+      }
+
+      // Owner-only backup snapshot records stored in Google Drive
+      match /driveBackups/{backupId} {
+        allow get: if isValidId(userId) && isValidId(backupId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(backupId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll([
+            'ownerId', 'driveFileId', 'name', 'kind', 'sizeBytes',
+            'version', 'itemCount', 'createdAt', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'ownerId', 'driveFileId', 'name', 'kind', 'sizeBytes',
+            'version', 'itemCount', 'contentHash', 'createdAt', 'updatedAt'
+          ])
+          && isValidDriveBackup(incoming(), userId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId) && isValidId(backupId) && isOwner(userId);
+      }
+    }
+
+    // Global access lock config (non-PII, readable by app gate, writable only by admin)
+    match /appConfig/{configId} {
+      allow get: if isValidId(configId) && configId == 'access';
+      allow list: if false;
+
+      allow create: if isValidId(configId)
+        && configId == 'access'
+        && isAdmin()
+        && incoming().keys().hasAll(['locked', 'requireAllowlist', 'updatedAt'])
+        && incoming().keys().hasOnly(['locked', 'requireAllowlist', 'lockMessage', 'updatedAt'])
+        && isValidAccessConfig(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(configId)
+        && configId == 'access'
+        && isAdmin()
+        && incoming().keys().hasAll(['locked', 'requireAllowlist', 'updatedAt'])
+        && incoming().keys().hasOnly(['locked', 'requireAllowlist', 'lockMessage', 'updatedAt'])
+        && isValidAccessConfig(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['locked', 'requireAllowlist', 'lockMessage', 'updatedAt']);
+
+      allow delete: if false;
+    }
+
+    // Admin-managed allowlist/blocklist keyed by SHA-256 hash of lowercased email
+    match /accessUsers/{entryId} {
+      allow get: if isValidId(entryId)
+        && (isAdmin()
+          || (isVerified()
+            && ('email' in request.auth.token)
+            && request.auth.token.email is string
+            && (resource == null || resource.data.emailLower == request.auth.token.email.lower())));
+      allow list: if isAdmin();
+
+      allow create: if isValidId(entryId)
+        && isAdmin()
+        && incoming().keys().hasAll(['emailLower', 'status', 'updatedAt'])
+        && incoming().keys().hasOnly(['emailLower', 'label', 'status', 'updatedAt'])
+        && isValidAccessUser(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(entryId)
+        && isAdmin()
+        && incoming().keys().hasAll(['emailLower', 'status', 'updatedAt'])
+        && incoming().keys().hasOnly(['emailLower', 'label', 'status', 'updatedAt'])
+        && isValidAccessUser(incoming())
+        && incoming().emailLower == existing().emailLower
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'status', 'updatedAt']);
+
+      allow delete: if isValidId(entryId) && isAdmin();
+    }
+  }
+}

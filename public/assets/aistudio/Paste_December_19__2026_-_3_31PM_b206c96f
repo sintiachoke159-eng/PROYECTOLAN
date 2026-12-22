@@ -1,0 +1,1621 @@
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Artistas guardados</h1>
+      </div>
+      <div id="stats">253 artistas · 0 seleccionados</div>
+    </header>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Buscar artista...">
+      <button id="selectAll" type="button">Seleccionar todos</button>
+      <button id="clearAll" type="button">Limpiar</button>
+    </div>
+    <div class="grid" id="grid">
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">2P</div>
+            <span class="artist-name">2Pac</span>
+            <button type="button" class="" data-name="2Pac" aria-pressed="false" title="Seleccionar 2Pac">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AD</div>
+            <span class="artist-name">Adele</span>
+            <button type="button" class="" data-name="Adele" aria-pressed="false" title="Seleccionar Adele">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AD</div>
+            <span class="artist-name">Adexe &amp; Nau</span>
+            <button type="button" class="" data-name="Adexe &amp; Nau" aria-pressed="false" title="Seleccionar Adexe &amp; Nau">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AG</div>
+            <span class="artist-name">Agrupación Los Capos</span>
+            <button type="button" class="" data-name="Agrupación Los Capos" aria-pressed="false" title="Seleccionar Agrupación Los Capos">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AI</div>
+            <span class="artist-name">Aitana</span>
+            <button type="button" class="" data-name="Aitana" aria-pressed="false" title="Seleccionar Aitana">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AL</div>
+            <span class="artist-name">Alejandro Fernández</span>
+            <button type="button" class="" data-name="Alejandro Fernández" aria-pressed="false" title="Seleccionar Alejandro Fernández">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AL</div>
+            <span class="artist-name">Alejandro Sanz</span>
+            <button type="button" class="" data-name="Alejandro Sanz" aria-pressed="false" title="Seleccionar Alejandro Sanz">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AL</div>
+            <span class="artist-name">Alex Ubago</span>
+            <button type="button" class="" data-name="Alex Ubago" aria-pressed="false" title="Seleccionar Alex Ubago">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AL</div>
+            <span class="artist-name">Alexis Y Fido</span>
+            <button type="button" class="" data-name="Alexis Y Fido" aria-pressed="false" title="Seleccionar Alexis Y Fido">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AM</div>
+            <span class="artist-name">Amaral</span>
+            <button type="button" class="" data-name="Amaral" aria-pressed="false" title="Seleccionar Amaral">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AM</div>
+            <span class="artist-name">Amenazzy</span>
+            <button type="button" class="" data-name="Amenazzy" aria-pressed="false" title="Seleccionar Amenazzy">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AM</div>
+            <span class="artist-name">Amigo de Artistas</span>
+            <button type="button" class="" data-name="Amigo de Artistas" aria-pressed="false" title="Seleccionar Amigo de Artistas">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AN</div>
+            <span class="artist-name">Ana Bárbara</span>
+            <button type="button" class="" data-name="Ana Bárbara" aria-pressed="false" title="Seleccionar Ana Bárbara">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AN</div>
+            <span class="artist-name">Ana Gabriel</span>
+            <button type="button" class="" data-name="Ana Gabriel" aria-pressed="false" title="Seleccionar Ana Gabriel">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AN</div>
+            <span class="artist-name">Anuel AA</span>
+            <button type="button" class="" data-name="Anuel AA" aria-pressed="false" title="Seleccionar Anuel AA">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AR</div>
+            <span class="artist-name">Arcángel</span>
+            <button type="button" class="" data-name="Arcángel" aria-pressed="false" title="Seleccionar Arcángel">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AR</div>
+            <span class="artist-name">Ariana Grande</span>
+            <button type="button" class="" data-name="Ariana Grande" aria-pressed="false" title="Seleccionar Ariana Grande">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AR</div>
+            <span class="artist-name">Ariel Camacho</span>
+            <button type="button" class="" data-name="Ariel Camacho" aria-pressed="false" title="Seleccionar Ariel Camacho">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">AV</div>
+            <span class="artist-name">Aventura</span>
+            <button type="button" class="" data-name="Aventura" aria-pressed="false" title="Seleccionar Aventura">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BA</div>
+            <span class="artist-name">Bad Bunny</span>
+            <button type="button" class="" data-name="Bad Bunny" aria-pressed="false" title="Seleccionar Bad Bunny">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BA</div>
+            <span class="artist-name">Banda Cuisillos</span>
+            <button type="button" class="" data-name="Banda Cuisillos" aria-pressed="false" title="Seleccionar Banda Cuisillos">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BA</div>
+            <span class="artist-name">Banda El Recodo De Cruz Lizárraga</span>
+            <button type="button" class="" data-name="Banda El Recodo De Cruz Lizárraga" aria-pressed="false" title="Seleccionar Banda El Recodo De Cruz Lizárraga">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BA</div>
+            <span class="artist-name">Banda Los Recoditos</span>
+            <button type="button" class="" data-name="Banda Los Recoditos" aria-pressed="false" title="Seleccionar Banda Los Recoditos">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BA</div>
+            <span class="artist-name">Banda Machos</span>
+            <button type="button" class="" data-name="Banda Machos" aria-pressed="false" title="Seleccionar Banda Machos">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BA</div>
+            <span class="artist-name">Banda Maguey</span>
+            <button type="button" class="" data-name="Banda Maguey" aria-pressed="false" title="Seleccionar Banda Maguey">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BA</div>
+            <span class="artist-name">Bayron Caicedo</span>
+            <button type="button" class="" data-name="Bayron Caicedo" aria-pressed="false" title="Seleccionar Bayron Caicedo">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BE</div>
+            <span class="artist-name">Becky G</span>
+            <button type="button" class="" data-name="Becky G" aria-pressed="false" title="Seleccionar Becky G">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BE</div>
+            <span class="artist-name">Beele</span>
+            <button type="button" class="" data-name="Beele" aria-pressed="false" title="Seleccionar Beele">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BE</div>
+            <span class="artist-name">Belinda</span>
+            <button type="button" class="" data-name="Belinda" aria-pressed="false" title="Seleccionar Belinda">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BE</div>
+            <span class="artist-name">benny blanco</span>
+            <button type="button" class="" data-name="benny blanco" aria-pressed="false" title="Seleccionar benny blanco">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BE</div>
+            <span class="artist-name">Beyoncé</span>
+            <button type="button" class="" data-name="Beyoncé" aria-pressed="false" title="Seleccionar Beyoncé">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BH</div>
+            <span class="artist-name">Bhavi</span>
+            <button type="button" class="" data-name="Bhavi" aria-pressed="false" title="Seleccionar Bhavi">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BI</div>
+            <span class="artist-name">Billie Eilish</span>
+            <button type="button" class="" data-name="Billie Eilish" aria-pressed="false" title="Seleccionar Billie Eilish">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BI</div>
+            <span class="artist-name">Bizarrap</span>
+            <button type="button" class="" data-name="Bizarrap" aria-pressed="false" title="Seleccionar Bizarrap">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BL</div>
+            <span class="artist-name">Blanca Paloma</span>
+            <button type="button" class="" data-name="Blanca Paloma" aria-pressed="false" title="Seleccionar Blanca Paloma">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BL</div>
+            <span class="artist-name">Blessed</span>
+            <button type="button" class="" data-name="Blessed" aria-pressed="false" title="Seleccionar Blessed">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BR</div>
+            <span class="artist-name">Bronco</span>
+            <button type="button" class="" data-name="Bronco" aria-pressed="false" title="Seleccionar Bronco">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BR</div>
+            <span class="artist-name">Bruce Springsteen</span>
+            <button type="button" class="" data-name="Bruce Springsteen" aria-pressed="false" title="Seleccionar Bruce Springsteen">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BR</div>
+            <span class="artist-name">Bruno Mars</span>
+            <button type="button" class="" data-name="Bruno Mars" aria-pressed="false" title="Seleccionar Bruno Mars">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BR</div>
+            <span class="artist-name">Bryan Adams</span>
+            <button type="button" class="" data-name="Bryan Adams" aria-pressed="false" title="Seleccionar Bryan Adams">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">BR</div>
+            <span class="artist-name">Bryant Myers</span>
+            <button type="button" class="" data-name="Bryant Myers" aria-pressed="false" title="Seleccionar Bryant Myers">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">C.</div>
+            <span class="artist-name">C. Tangana</span>
+            <button type="button" class="" data-name="C. Tangana" aria-pressed="false" title="Seleccionar C. Tangana">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Caifanes</span>
+            <button type="button" class="" data-name="Caifanes" aria-pressed="false" title="Seleccionar Caifanes">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Cali Y El Dandee</span>
+            <button type="button" class="" data-name="Cali Y El Dandee" aria-pressed="false" title="Seleccionar Cali Y El Dandee">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Calibre 50</span>
+            <button type="button" class="" data-name="Calibre 50" aria-pressed="false" title="Seleccionar Calibre 50">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Calvin Harris</span>
+            <button type="button" class="" data-name="Calvin Harris" aria-pressed="false" title="Seleccionar Calvin Harris">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Camilo</span>
+            <button type="button" class="" data-name="Camilo" aria-pressed="false" title="Seleccionar Camilo">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Camilo Sesto</span>
+            <button type="button" class="" data-name="Camilo Sesto" aria-pressed="false" title="Seleccionar Camilo Sesto">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Cardi B</span>
+            <button type="button" class="" data-name="Cardi B" aria-pressed="false" title="Seleccionar Cardi B">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Carín León</span>
+            <button type="button" class="" data-name="Carín León" aria-pressed="false" title="Seleccionar Carín León">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Carlos Gardel</span>
+            <button type="button" class="" data-name="Carlos Gardel" aria-pressed="false" title="Seleccionar Carlos Gardel">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Carlos Vives</span>
+            <button type="button" class="" data-name="Carlos Vives" aria-pressed="false" title="Seleccionar Carlos Vives">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CA</div>
+            <span class="artist-name">Carmen Sevilla</span>
+            <button type="button" class="" data-name="Carmen Sevilla" aria-pressed="false" title="Seleccionar Carmen Sevilla">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CH</div>
+            <span class="artist-name">Chacalon Jr</span>
+            <button type="button" class="" data-name="Chacalon Jr" aria-pressed="false" title="Seleccionar Chacalon Jr">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CH</div>
+            <span class="artist-name">Chayanne</span>
+            <button type="button" class="" data-name="Chayanne" aria-pressed="false" title="Seleccionar Chayanne">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CH</div>
+            <span class="artist-name">CHICHA FUSION</span>
+            <button type="button" class="" data-name="CHICHA FUSION" aria-pressed="false" title="Seleccionar CHICHA FUSION">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CH</div>
+            <span class="artist-name">Chicha Libre</span>
+            <button type="button" class="" data-name="Chicha Libre" aria-pressed="false" title="Seleccionar Chicha Libre">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CH</div>
+            <span class="artist-name">CHICHA ONE</span>
+            <button type="button" class="" data-name="CHICHA ONE" aria-pressed="false" title="Seleccionar CHICHA ONE">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CH</div>
+            <span class="artist-name">Chicha Power Ec</span>
+            <button type="button" class="" data-name="Chicha Power Ec" aria-pressed="false" title="Seleccionar Chicha Power Ec">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CH</div>
+            <span class="artist-name">Christian Nodal</span>
+            <button type="button" class="" data-name="Christian Nodal" aria-pressed="false" title="Seleccionar Christian Nodal">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CL</div>
+            <span class="artist-name">Cliver y su Grupo Coralí</span>
+            <button type="button" class="" data-name="Cliver y su Grupo Coralí" aria-pressed="false" title="Seleccionar Cliver y su Grupo Coralí">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CO</div>
+            <span class="artist-name">Conan Gray</span>
+            <button type="button" class="" data-name="Conan Gray" aria-pressed="false" title="Seleccionar Conan Gray">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CO</div>
+            <span class="artist-name">Conjunto Primavera</span>
+            <button type="button" class="" data-name="Conjunto Primavera" aria-pressed="false" title="Seleccionar Conjunto Primavera">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CO</div>
+            <span class="artist-name">Cosculluela</span>
+            <button type="button" class="" data-name="Cosculluela" aria-pressed="false" title="Seleccionar Cosculluela">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">CR</div>
+            <span class="artist-name">Cris MJ</span>
+            <button type="button" class="" data-name="Cris MJ" aria-pressed="false" title="Seleccionar Cris MJ">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DA</div>
+            <span class="artist-name">Daddy Yankee</span>
+            <button type="button" class="" data-name="Daddy Yankee" aria-pressed="false" title="Seleccionar Daddy Yankee">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DA</div>
+            <span class="artist-name">Dalex</span>
+            <button type="button" class="" data-name="Dalex" aria-pressed="false" title="Seleccionar Dalex">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DA</div>
+            <span class="artist-name">Darell</span>
+            <button type="button" class="" data-name="Darell" aria-pressed="false" title="Seleccionar Darell">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DA</div>
+            <span class="artist-name">Darkiel</span>
+            <button type="button" class="" data-name="Darkiel" aria-pressed="false" title="Seleccionar Darkiel">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DA</div>
+            <span class="artist-name">David Guetta</span>
+            <button type="button" class="" data-name="David Guetta" aria-pressed="false" title="Seleccionar David Guetta">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DE</div>
+            <span class="artist-name">De La Ghetto</span>
+            <button type="button" class="" data-name="De La Ghetto" aria-pressed="false" title="Seleccionar De La Ghetto">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DE</div>
+            <span class="artist-name">Demi Lovato</span>
+            <button type="button" class="" data-name="Demi Lovato" aria-pressed="false" title="Seleccionar Demi Lovato">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DÍ</div>
+            <span class="artist-name">Dímelo Flow</span>
+            <button type="button" class="" data-name="Dímelo Flow" aria-pressed="false" title="Seleccionar Dímelo Flow">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DJ</div>
+            <span class="artist-name">DJ Nelson</span>
+            <button type="button" class="" data-name="DJ Nelson" aria-pressed="false" title="Seleccionar DJ Nelson">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DM</div>
+            <span class="artist-name">DMX</span>
+            <button type="button" class="" data-name="DMX" aria-pressed="false" title="Seleccionar DMX">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DO</div>
+            <span class="artist-name">Doja Cat</span>
+            <button type="button" class="" data-name="Doja Cat" aria-pressed="false" title="Seleccionar Doja Cat">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DO</div>
+            <span class="artist-name">Don Omar</span>
+            <button type="button" class="" data-name="Don Omar" aria-pressed="false" title="Seleccionar Don Omar">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DU</div>
+            <span class="artist-name">Dua Lipa</span>
+            <button type="button" class="" data-name="Dua Lipa" aria-pressed="false" title="Seleccionar Dua Lipa">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DU</div>
+            <span class="artist-name">Duelo</span>
+            <button type="button" class="" data-name="Duelo" aria-pressed="false" title="Seleccionar Duelo">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">DU</div>
+            <span class="artist-name">Duki</span>
+            <button type="button" class="" data-name="Duki" aria-pressed="false" title="Seleccionar Duki">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">EL</div>
+            <span class="artist-name">EL GRAN SAICO Y SU NUEVA GENERACION</span>
+            <button type="button" class="" data-name="EL GRAN SAICO Y SU NUEVA GENERACION" aria-pressed="false" title="Seleccionar EL GRAN SAICO Y SU NUEVA GENERACION">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">EL</div>
+            <span class="artist-name">Eladio Carrion</span>
+            <button type="button" class="" data-name="Eladio Carrion" aria-pressed="false" title="Seleccionar Eladio Carrion">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">EM</div>
+            <span class="artist-name">Emilia</span>
+            <button type="button" class="" data-name="Emilia" aria-pressed="false" title="Seleccionar Emilia">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">EM</div>
+            <span class="artist-name">Eminem</span>
+            <button type="button" class="" data-name="Eminem" aria-pressed="false" title="Seleccionar Eminem">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">EN</div>
+            <span class="artist-name">Enrique Iglesias</span>
+            <button type="button" class="" data-name="Enrique Iglesias" aria-pressed="false" title="Seleccionar Enrique Iglesias">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">EX</div>
+            <span class="artist-name">Explosión Cumbiera</span>
+            <button type="button" class="" data-name="Explosión Cumbiera" aria-pressed="false" title="Seleccionar Explosión Cumbiera">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">EX</div>
+            <span class="artist-name">Extrano</span>
+            <button type="button" class="" data-name="Extrano" aria-pressed="false" title="Seleccionar Extrano">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">FA</div>
+            <span class="artist-name">FARIANA</span>
+            <button type="button" class="" data-name="FARIANA" aria-pressed="false" title="Seleccionar FARIANA">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">FA</div>
+            <span class="artist-name">Farruko</span>
+            <button type="button" class="" data-name="Farruko" aria-pressed="false" title="Seleccionar Farruko">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">FE</div>
+            <span class="artist-name">Feid</span>
+            <button type="button" class="" data-name="Feid" aria-pressed="false" title="Seleccionar Feid">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">FL</div>
+            <span class="artist-name">FloyyMenor</span>
+            <button type="button" class="" data-name="FloyyMenor" aria-pressed="false" title="Seleccionar FloyyMenor">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">FO</div>
+            <span class="artist-name">Fonseca</span>
+            <button type="button" class="" data-name="Fonseca" aria-pressed="false" title="Seleccionar Fonseca">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">FU</div>
+            <span class="artist-name">Fuego</span>
+            <button type="button" class="" data-name="Fuego" aria-pressed="false" title="Seleccionar Fuego">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">FU</div>
+            <span class="artist-name">Fuerza Regida</span>
+            <button type="button" class="" data-name="Fuerza Regida" aria-pressed="false" title="Seleccionar Fuerza Regida">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">GL</div>
+            <span class="artist-name">Gloria Trevi</span>
+            <button type="button" class="" data-name="Gloria Trevi" aria-pressed="false" title="Seleccionar Gloria Trevi">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">GR</div>
+            <span class="artist-name">Greeicy</span>
+            <button type="button" class="" data-name="Greeicy" aria-pressed="false" title="Seleccionar Greeicy">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">GR</div>
+            <span class="artist-name">Grupo Bryndis</span>
+            <button type="button" class="" data-name="Grupo Bryndis" aria-pressed="false" title="Seleccionar Grupo Bryndis">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">GR</div>
+            <span class="artist-name">Grupo Firme</span>
+            <button type="button" class="" data-name="Grupo Firme" aria-pressed="false" title="Seleccionar Grupo Firme">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">GR</div>
+            <span class="artist-name">Grupo Genesis</span>
+            <button type="button" class="" data-name="Grupo Genesis" aria-pressed="false" title="Seleccionar Grupo Genesis">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">GR</div>
+            <span class="artist-name">Grupo Maroyu</span>
+            <button type="button" class="" data-name="Grupo Maroyu" aria-pressed="false" title="Seleccionar Grupo Maroyu">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">HA</div>
+            <span class="artist-name">Ha-Ash</span>
+            <button type="button" class="" data-name="Ha-Ash" aria-pressed="false" title="Seleccionar Ha-Ash">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">IÑ</div>
+            <span class="artist-name">Iñigo Quintero</span>
+            <button type="button" class="" data-name="Iñigo Quintero" aria-pressed="false" title="Seleccionar Iñigo Quintero">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">J </div>
+            <span class="artist-name">J Alvarez</span>
+            <button type="button" class="" data-name="J Alvarez" aria-pressed="false" title="Seleccionar J Alvarez">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">J.</div>
+            <span class="artist-name">J. Balvin</span>
+            <button type="button" class="" data-name="J. Balvin" aria-pressed="false" title="Seleccionar J. Balvin">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JA</div>
+            <span class="artist-name">Jambao</span>
+            <button type="button" class="" data-name="Jambao" aria-pressed="false" title="Seleccionar Jambao">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JE</div>
+            <span class="artist-name">Jennifer Lopez</span>
+            <button type="button" class="" data-name="Jennifer Lopez" aria-pressed="false" title="Seleccionar Jennifer Lopez">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JE</div>
+            <span class="artist-name">Jennifer Peña</span>
+            <button type="button" class="" data-name="Jennifer Peña" aria-pressed="false" title="Seleccionar Jennifer Peña">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JE</div>
+            <span class="artist-name">Jesse &amp; Joy</span>
+            <button type="button" class="" data-name="Jesse &amp; Joy" aria-pressed="false" title="Seleccionar Jesse &amp; Joy">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JH</div>
+            <span class="artist-name">JHAYCO</span>
+            <button type="button" class="" data-name="JHAYCO" aria-pressed="false" title="Seleccionar JHAYCO">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JO</div>
+            <span class="artist-name">Joan Sebastian</span>
+            <button type="button" class="" data-name="Joan Sebastian" aria-pressed="false" title="Seleccionar Joan Sebastian">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JO</div>
+            <span class="artist-name">Joey Montana</span>
+            <button type="button" class="" data-name="Joey Montana" aria-pressed="false" title="Seleccionar Joey Montana">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JO</div>
+            <span class="artist-name">John Legend</span>
+            <button type="button" class="" data-name="John Legend" aria-pressed="false" title="Seleccionar John Legend">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JO</div>
+            <span class="artist-name">Jory Boy</span>
+            <button type="button" class="" data-name="Jory Boy" aria-pressed="false" title="Seleccionar Jory Boy">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JO</div>
+            <span class="artist-name">José José</span>
+            <button type="button" class="" data-name="José José" aria-pressed="false" title="Seleccionar José José">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JO</div>
+            <span class="artist-name">José Madero</span>
+            <button type="button" class="" data-name="José Madero" aria-pressed="false" title="Seleccionar José Madero">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JO</div>
+            <span class="artist-name">Jowell &amp; Randy</span>
+            <button type="button" class="" data-name="Jowell &amp; Randy" aria-pressed="false" title="Seleccionar Jowell &amp; Randy">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JU</div>
+            <span class="artist-name">Juan Gabriel</span>
+            <button type="button" class="" data-name="Juan Gabriel" aria-pressed="false" title="Seleccionar Juan Gabriel">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JU</div>
+            <span class="artist-name">Juan Luis Guerra 4.40</span>
+            <button type="button" class="" data-name="Juan Luis Guerra 4.40" aria-pressed="false" title="Seleccionar Juan Luis Guerra 4.40">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JU</div>
+            <span class="artist-name">Juanes</span>
+            <button type="button" class="" data-name="Juanes" aria-pressed="false" title="Seleccionar Juanes">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JU</div>
+            <span class="artist-name">Julieta Venegas</span>
+            <button type="button" class="" data-name="Julieta Venegas" aria-pressed="false" title="Seleccionar Julieta Venegas">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JU</div>
+            <span class="artist-name">Justin Bieber</span>
+            <button type="button" class="" data-name="Justin Bieber" aria-pressed="false" title="Seleccionar Justin Bieber">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">JU</div>
+            <span class="artist-name">Justin Quiles</span>
+            <button type="button" class="" data-name="Justin Quiles" aria-pressed="false" title="Seleccionar Justin Quiles">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">KA</div>
+            <span class="artist-name">Kany García</span>
+            <button type="button" class="" data-name="Kany García" aria-pressed="false" title="Seleccionar Kany García">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">KA</div>
+            <span class="artist-name">KAROL G</span>
+            <button type="button" class="" data-name="KAROL G" aria-pressed="false" title="Seleccionar KAROL G">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">KA</div>
+            <span class="artist-name">Katy Perry</span>
+            <button type="button" class="" data-name="Katy Perry" aria-pressed="false" title="Seleccionar Katy Perry">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">KE</div>
+            <span class="artist-name">KEVIN ROLDAN</span>
+            <button type="button" class="" data-name="KEVIN ROLDAN" aria-pressed="false" title="Seleccionar KEVIN ROLDAN">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LA</div>
+            <span class="artist-name">La Firma</span>
+            <button type="button" class="" data-name="La Firma" aria-pressed="false" title="Seleccionar La Firma">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LA</div>
+            <span class="artist-name">La Zowi</span>
+            <button type="button" class="" data-name="La Zowi" aria-pressed="false" title="Seleccionar La Zowi">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LA</div>
+            <span class="artist-name">Lady Gaga</span>
+            <button type="button" class="" data-name="Lady Gaga" aria-pressed="false" title="Seleccionar Lady Gaga">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LA</div>
+            <span class="artist-name">Lana Del Rey</span>
+            <button type="button" class="" data-name="Lana Del Rey" aria-pressed="false" title="Seleccionar Lana Del Rey">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LA</div>
+            <span class="artist-name">Laura Pausini</span>
+            <button type="button" class="" data-name="Laura Pausini" aria-pressed="false" title="Seleccionar Laura Pausini">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LE</div>
+            <span class="artist-name">Lenny Tavárez</span>
+            <button type="button" class="" data-name="Lenny Tavárez" aria-pressed="false" title="Seleccionar Lenny Tavárez">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LE</div>
+            <span class="artist-name">Leonel Garcia</span>
+            <button type="button" class="" data-name="Leonel Garcia" aria-pressed="false" title="Seleccionar Leonel Garcia">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LI</div>
+            <span class="artist-name">Liberación</span>
+            <button type="button" class="" data-name="Liberación" aria-pressed="false" title="Seleccionar Liberación">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Loreen</span>
+            <button type="button" class="" data-name="Loreen" aria-pressed="false" title="Seleccionar Loreen">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Acosta</span>
+            <button type="button" class="" data-name="Los Acosta" aria-pressed="false" title="Seleccionar Los Acosta">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Angeles Azules</span>
+            <button type="button" class="" data-name="Los Angeles Azules" aria-pressed="false" title="Seleccionar Los Angeles Azules">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Bukis</span>
+            <button type="button" class="" data-name="Los Bukis" aria-pressed="false" title="Seleccionar Los Bukis">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Cadetes De Linares</span>
+            <button type="button" class="" data-name="Los Cadetes De Linares" aria-pressed="false" title="Seleccionar Los Cadetes De Linares">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Caminantes</span>
+            <button type="button" class="" data-name="Los Caminantes" aria-pressed="false" title="Seleccionar Los Caminantes">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Invasores De Nuevo León</span>
+            <button type="button" class="" data-name="Los Invasores De Nuevo León" aria-pressed="false" title="Seleccionar Los Invasores De Nuevo León">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Kjarkas</span>
+            <button type="button" class="" data-name="Los Kjarkas" aria-pressed="false" title="Seleccionar Los Kjarkas">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Ronisch</span>
+            <button type="button" class="" data-name="Los Ronisch" aria-pressed="false" title="Seleccionar Los Ronisch">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Temerarios</span>
+            <button type="button" class="" data-name="Los Temerarios" aria-pressed="false" title="Seleccionar Los Temerarios">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Tigres Del Norte</span>
+            <button type="button" class="" data-name="Los Tigres Del Norte" aria-pressed="false" title="Seleccionar Los Tigres Del Norte">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Los Tucanes De Tijuana</span>
+            <button type="button" class="" data-name="Los Tucanes De Tijuana" aria-pressed="false" title="Seleccionar Los Tucanes De Tijuana">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LO</div>
+            <span class="artist-name">Loyaltty</span>
+            <button type="button" class="" data-name="Loyaltty" aria-pressed="false" title="Seleccionar Loyaltty">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LU</div>
+            <span class="artist-name">Lucho SSJ</span>
+            <button type="button" class="" data-name="Lucho SSJ" aria-pressed="false" title="Seleccionar Lucho SSJ">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LU</div>
+            <span class="artist-name">Luck Ra</span>
+            <button type="button" class="" data-name="Luck Ra" aria-pressed="false" title="Seleccionar Luck Ra">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LU</div>
+            <span class="artist-name">Ludmilla</span>
+            <button type="button" class="" data-name="Ludmilla" aria-pressed="false" title="Seleccionar Ludmilla">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LU</div>
+            <span class="artist-name">Luis Fonsi</span>
+            <button type="button" class="" data-name="Luis Fonsi" aria-pressed="false" title="Seleccionar Luis Fonsi">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LU</div>
+            <span class="artist-name">Luis Miguel</span>
+            <button type="button" class="" data-name="Luis Miguel" aria-pressed="false" title="Seleccionar Luis Miguel">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LU</div>
+            <span class="artist-name">Luis Vega</span>
+            <button type="button" class="" data-name="Luis Vega" aria-pressed="false" title="Seleccionar Luis Vega">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">LU</div>
+            <span class="artist-name">Lunay</span>
+            <button type="button" class="" data-name="Lunay" aria-pressed="false" title="Seleccionar Lunay">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MA</div>
+            <span class="artist-name">Madonna</span>
+            <button type="button" class="" data-name="Madonna" aria-pressed="false" title="Seleccionar Madonna">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MA</div>
+            <span class="artist-name">Maluma</span>
+            <button type="button" class="" data-name="Maluma" aria-pressed="false" title="Seleccionar Maluma">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MA</div>
+            <span class="artist-name">Maná</span>
+            <button type="button" class="" data-name="Maná" aria-pressed="false" title="Seleccionar Maná">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MA</div>
+            <span class="artist-name">Manuel Turizo</span>
+            <button type="button" class="" data-name="Manuel Turizo" aria-pressed="false" title="Seleccionar Manuel Turizo">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MA</div>
+            <span class="artist-name">Marc Anthony</span>
+            <button type="button" class="" data-name="Marc Anthony" aria-pressed="false" title="Seleccionar Marc Anthony">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MA</div>
+            <span class="artist-name">Marco Antonio Solís</span>
+            <button type="button" class="" data-name="Marco Antonio Solís" aria-pressed="false" title="Seleccionar Marco Antonio Solís">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MA</div>
+            <span class="artist-name">Maria Becerra</span>
+            <button type="button" class="" data-name="Maria Becerra" aria-pressed="false" title="Seleccionar Maria Becerra">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MA</div>
+            <span class="artist-name">María Jiménez</span>
+            <button type="button" class="" data-name="María Jiménez" aria-pressed="false" title="Seleccionar María Jiménez">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MA</div>
+            <span class="artist-name">Mariana Seoane</span>
+            <button type="button" class="" data-name="Mariana Seoane" aria-pressed="false" title="Seleccionar Mariana Seoane">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MA</div>
+            <span class="artist-name">Matisse</span>
+            <button type="button" class="" data-name="Matisse" aria-pressed="false" title="Seleccionar Matisse">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">ME</div>
+            <span class="artist-name">Melendi</span>
+            <button type="button" class="" data-name="Melendi" aria-pressed="false" title="Seleccionar Melendi">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MI</div>
+            <span class="artist-name">Michael Jackson</span>
+            <button type="button" class="" data-name="Michael Jackson" aria-pressed="false" title="Seleccionar Michael Jackson">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MI</div>
+            <span class="artist-name">Miguel Morales</span>
+            <button type="button" class="" data-name="Miguel Morales" aria-pressed="false" title="Seleccionar Miguel Morales">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MI</div>
+            <span class="artist-name">Miley Cyrus</span>
+            <button type="button" class="" data-name="Miley Cyrus" aria-pressed="false" title="Seleccionar Miley Cyrus">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MI</div>
+            <span class="artist-name">Milo j</span>
+            <button type="button" class="" data-name="Milo j" aria-pressed="false" title="Seleccionar Milo j">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MI</div>
+            <span class="artist-name">Miriana Conte</span>
+            <button type="button" class="" data-name="Miriana Conte" aria-pressed="false" title="Seleccionar Miriana Conte">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MI</div>
+            <span class="artist-name">Mix Chicha Ecuatoriana</span>
+            <button type="button" class="" data-name="Mix Chicha Ecuatoriana" aria-pressed="false" title="Seleccionar Mix Chicha Ecuatoriana">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MO</div>
+            <span class="artist-name">Mora</span>
+            <button type="button" class="" data-name="Mora" aria-pressed="false" title="Seleccionar Mora">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">MO</div>
+            <span class="artist-name">Morat</span>
+            <button type="button" class="" data-name="Morat" aria-pressed="false" title="Seleccionar Morat">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">NA</div>
+            <span class="artist-name">Nacho</span>
+            <button type="button" class="" data-name="Nacho" aria-pressed="false" title="Seleccionar Nacho">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">NA</div>
+            <span class="artist-name">Natti Natasha</span>
+            <button type="button" class="" data-name="Natti Natasha" aria-pressed="false" title="Seleccionar Natti Natasha">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">NI</div>
+            <span class="artist-name">Nicki Nicole</span>
+            <button type="button" class="" data-name="Nicki Nicole" aria-pressed="false" title="Seleccionar Nicki Nicole">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">NI</div>
+            <span class="artist-name">Nicky Jam</span>
+            <button type="button" class="" data-name="Nicky Jam" aria-pressed="false" title="Seleccionar Nicky Jam">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">NI</div>
+            <span class="artist-name">Nio Garcia</span>
+            <button type="button" class="" data-name="Nio Garcia" aria-pressed="false" title="Seleccionar Nio Garcia">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">ÑE</div>
+            <span class="artist-name">Ñejo</span>
+            <button type="button" class="" data-name="Ñejo" aria-pressed="false" title="Seleccionar Ñejo">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">ÑE</div>
+            <span class="artist-name">Ñengo Flow</span>
+            <button type="button" class="" data-name="Ñengo Flow" aria-pressed="false" title="Seleccionar Ñengo Flow">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">OM</div>
+            <span class="artist-name">Omar Courtz</span>
+            <button type="button" class="" data-name="Omar Courtz" aria-pressed="false" title="Seleccionar Omar Courtz">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">OV</div>
+            <span class="artist-name">Ovy On The Drums</span>
+            <button type="button" class="" data-name="Ovy On The Drums" aria-pressed="false" title="Seleccionar Ovy On The Drums">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">OZ</div>
+            <span class="artist-name">Ozuna</span>
+            <button type="button" class="" data-name="Ozuna" aria-pressed="false" title="Seleccionar Ozuna">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PA</div>
+            <span class="artist-name">Pablo Chill-E</span>
+            <button type="button" class="" data-name="Pablo Chill-E" aria-pressed="false" title="Seleccionar Pablo Chill-E">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PA</div>
+            <span class="artist-name">Pascualillo Coronado</span>
+            <button type="button" class="" data-name="Pascualillo Coronado" aria-pressed="false" title="Seleccionar Pascualillo Coronado">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PA</div>
+            <span class="artist-name">Paulina Rubio</span>
+            <button type="button" class="" data-name="Paulina Rubio" aria-pressed="false" title="Seleccionar Paulina Rubio">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PE</div>
+            <span class="artist-name">Pedro Capó</span>
+            <button type="button" class="" data-name="Pedro Capó" aria-pressed="false" title="Seleccionar Pedro Capó">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PE</div>
+            <span class="artist-name">Pedro Infante</span>
+            <button type="button" class="" data-name="Pedro Infante" aria-pressed="false" title="Seleccionar Pedro Infante">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PE</div>
+            <span class="artist-name">Pepe Aguilar</span>
+            <button type="button" class="" data-name="Pepe Aguilar" aria-pressed="false" title="Seleccionar Pepe Aguilar">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PE</div>
+            <span class="artist-name">Pequeños Musical</span>
+            <button type="button" class="" data-name="Pequeños Musical" aria-pressed="false" title="Seleccionar Pequeños Musical">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PE</div>
+            <span class="artist-name">Pesado</span>
+            <button type="button" class="" data-name="Pesado" aria-pressed="false" title="Seleccionar Pesado">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PE</div>
+            <span class="artist-name">Peso Pluma</span>
+            <button type="button" class="" data-name="Peso Pluma" aria-pressed="false" title="Seleccionar Peso Pluma">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PI</div>
+            <span class="artist-name">Pibes Chorros</span>
+            <button type="button" class="" data-name="Pibes Chorros" aria-pressed="false" title="Seleccionar Pibes Chorros">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PI</div>
+            <span class="artist-name">Pinky SD</span>
+            <button type="button" class="" data-name="Pinky SD" aria-pressed="false" title="Seleccionar Pinky SD">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PI</div>
+            <span class="artist-name">Piso 21</span>
+            <button type="button" class="" data-name="Piso 21" aria-pressed="false" title="Seleccionar Piso 21">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PI</div>
+            <span class="artist-name">Pitizion</span>
+            <button type="button" class="" data-name="Pitizion" aria-pressed="false" title="Seleccionar Pitizion">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PL</div>
+            <span class="artist-name">Plan B</span>
+            <button type="button" class="" data-name="Plan B" aria-pressed="false" title="Seleccionar Plan B">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">PR</div>
+            <span class="artist-name">Prince Royce</span>
+            <button type="button" class="" data-name="Prince Royce" aria-pressed="false" title="Seleccionar Prince Royce">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">QU</div>
+            <span class="artist-name">Queen</span>
+            <button type="button" class="" data-name="Queen" aria-pressed="false" title="Seleccionar Queen">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">QU</div>
+            <span class="artist-name">Quevedo</span>
+            <button type="button" class="" data-name="Quevedo" aria-pressed="false" title="Seleccionar Quevedo">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RA</div>
+            <span class="artist-name">Ramon Ayala Y Sus Bravos Del Norte</span>
+            <button type="button" class="" data-name="Ramon Ayala Y Sus Bravos Del Norte" aria-pressed="false" title="Seleccionar Ramon Ayala Y Sus Bravos Del Norte">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RA</div>
+            <span class="artist-name">Rauw Alejandro</span>
+            <button type="button" class="" data-name="Rauw Alejandro" aria-pressed="false" title="Seleccionar Rauw Alejandro">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RA</div>
+            <span class="artist-name">Rawayana</span>
+            <button type="button" class="" data-name="Rawayana" aria-pressed="false" title="Seleccionar Rawayana">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RE</div>
+            <span class="artist-name">Red Hot Chili Peppers</span>
+            <button type="button" class="" data-name="Red Hot Chili Peppers" aria-pressed="false" title="Seleccionar Red Hot Chili Peppers">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RE</div>
+            <span class="artist-name">Reik</span>
+            <button type="button" class="" data-name="Reik" aria-pressed="false" title="Seleccionar Reik">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RE</div>
+            <span class="artist-name">rels b</span>
+            <button type="button" class="" data-name="rels b" aria-pressed="false" title="Seleccionar rels b">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RE</div>
+            <span class="artist-name">Reykon</span>
+            <button type="button" class="" data-name="Reykon" aria-pressed="false" title="Seleccionar Reykon">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RI</div>
+            <span class="artist-name">Ricardo Arjona</span>
+            <button type="button" class="" data-name="Ricardo Arjona" aria-pressed="false" title="Seleccionar Ricardo Arjona">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RI</div>
+            <span class="artist-name">Ricardo Montaner</span>
+            <button type="button" class="" data-name="Ricardo Montaner" aria-pressed="false" title="Seleccionar Ricardo Montaner">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RI</div>
+            <span class="artist-name">Ricky Martin</span>
+            <button type="button" class="" data-name="Ricky Martin" aria-pressed="false" title="Seleccionar Ricky Martin">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RI</div>
+            <span class="artist-name">Rihanna</span>
+            <button type="button" class="" data-name="Rihanna" aria-pressed="false" title="Seleccionar Rihanna">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RÍ</div>
+            <span class="artist-name">Río Roma</span>
+            <button type="button" class="" data-name="Río Roma" aria-pressed="false" title="Seleccionar Río Roma">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RO</div>
+            <span class="artist-name">Romeo Santos</span>
+            <button type="button" class="" data-name="Romeo Santos" aria-pressed="false" title="Seleccionar Romeo Santos">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RO</div>
+            <span class="artist-name">ROSALÍA</span>
+            <button type="button" class="" data-name="ROSALÍA" aria-pressed="false" title="Seleccionar ROSALÍA">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">RY</div>
+            <span class="artist-name">Ryan Castro</span>
+            <button type="button" class="" data-name="Ryan Castro" aria-pressed="false" title="Seleccionar Ryan Castro">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SA</div>
+            <span class="artist-name">Saiko</span>
+            <button type="button" class="" data-name="Saiko" aria-pressed="false" title="Seleccionar Saiko">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SE</div>
+            <span class="artist-name">Sebastián Yatra</span>
+            <button type="button" class="" data-name="Sebastián Yatra" aria-pressed="false" title="Seleccionar Sebastián Yatra">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SE</div>
+            <span class="artist-name">Sech</span>
+            <button type="button" class="" data-name="Sech" aria-pressed="false" title="Seleccionar Sech">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SE</div>
+            <span class="artist-name">Seven Kayne</span>
+            <button type="button" class="" data-name="Seven Kayne" aria-pressed="false" title="Seleccionar Seven Kayne">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SH</div>
+            <span class="artist-name">Shakira</span>
+            <button type="button" class="" data-name="Shakira" aria-pressed="false" title="Seleccionar Shakira">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SI</div>
+            <span class="artist-name">Sin Bandera</span>
+            <button type="button" class="" data-name="Sin Bandera" aria-pressed="false" title="Seleccionar Sin Bandera">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SI</div>
+            <span class="artist-name">Sinaka</span>
+            <button type="button" class="" data-name="Sinaka" aria-pressed="false" title="Seleccionar Sinaka">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SI</div>
+            <span class="artist-name">Sinéad O'Connor</span>
+            <button type="button" class="" data-name="Sinéad O'Connor" aria-pressed="false" title="Seleccionar Sinéad O'Connor">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SN</div>
+            <span class="artist-name">Snoop Dogg</span>
+            <button type="button" class="" data-name="Snoop Dogg" aria-pressed="false" title="Seleccionar Snoop Dogg">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SO</div>
+            <span class="artist-name">Soda Stereo</span>
+            <button type="button" class="" data-name="Soda Stereo" aria-pressed="false" title="Seleccionar Soda Stereo">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">ST</div>
+            <span class="artist-name">Standly</span>
+            <button type="button" class="" data-name="Standly" aria-pressed="false" title="Seleccionar Standly">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">SU</div>
+            <span class="artist-name">Super Cumbia CHICHA SUREÑOS</span>
+            <button type="button" class="" data-name="Super Cumbia CHICHA SUREÑOS" aria-pressed="false" title="Seleccionar Super Cumbia CHICHA SUREÑOS">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TA</div>
+            <span class="artist-name">Tainy</span>
+            <button type="button" class="" data-name="Tainy" aria-pressed="false" title="Seleccionar Tainy">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TA</div>
+            <span class="artist-name">Taylor Swift</span>
+            <button type="button" class="" data-name="Taylor Swift" aria-pressed="false" title="Seleccionar Taylor Swift">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TE</div>
+            <span class="artist-name">Tego Calderón</span>
+            <button type="button" class="" data-name="Tego Calderón" aria-pressed="false" title="Seleccionar Tego Calderón">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TH</div>
+            <span class="artist-name">Thalia</span>
+            <button type="button" class="" data-name="Thalia" aria-pressed="false" title="Seleccionar Thalia">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TH</div>
+            <span class="artist-name">The Weeknd</span>
+            <button type="button" class="" data-name="The Weeknd" aria-pressed="false" title="Seleccionar The Weeknd">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TI</div>
+            <span class="artist-name">Tiago PZK</span>
+            <button type="button" class="" data-name="Tiago PZK" aria-pressed="false" title="Seleccionar Tiago PZK">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TI</div>
+            <span class="artist-name">TINI</span>
+            <button type="button" class="" data-name="TINI" aria-pressed="false" title="Seleccionar TINI">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TI</div>
+            <span class="artist-name">Tito Double P</span>
+            <button type="button" class="" data-name="Tito Double P" aria-pressed="false" title="Seleccionar Tito Double P">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TI</div>
+            <span class="artist-name">Tito El Bambino</span>
+            <button type="button" class="" data-name="Tito El Bambino" aria-pressed="false" title="Seleccionar Tito El Bambino">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TO</div>
+            <span class="artist-name">Tobal Mj</span>
+            <button type="button" class="" data-name="Tobal Mj" aria-pressed="false" title="Seleccionar Tobal Mj">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">TR</div>
+            <span class="artist-name">Trueno</span>
+            <button type="button" class="" data-name="Trueno" aria-pressed="false" title="Seleccionar Trueno">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">UN</div>
+            <span class="artist-name">UN POCO DE RUIDO</span>
+            <button type="button" class="" data-name="UN POCO DE RUIDO" aria-pressed="false" title="Seleccionar UN POCO DE RUIDO">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">V</div>
+            <span class="artist-name">V</span>
+            <button type="button" class="" data-name="V" aria-pressed="false" title="Seleccionar V">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">VI</div>
+            <span class="artist-name">Vicente Fernández</span>
+            <button type="button" class="" data-name="Vicente Fernández" aria-pressed="false" title="Seleccionar Vicente Fernández">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">VI</div>
+            <span class="artist-name">Vico y su Grupo Karicia</span>
+            <button type="button" class="" data-name="Vico y su Grupo Karicia" aria-pressed="false" title="Seleccionar Vico y su Grupo Karicia">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">W </div>
+            <span class="artist-name">W Sound</span>
+            <button type="button" class="" data-name="W Sound" aria-pressed="false" title="Seleccionar W Sound">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">WI</div>
+            <span class="artist-name">Wisin</span>
+            <button type="button" class="" data-name="Wisin" aria-pressed="false" title="Seleccionar Wisin">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">WI</div>
+            <span class="artist-name">Wisin &amp; Yandel</span>
+            <button type="button" class="" data-name="Wisin &amp; Yandel" aria-pressed="false" title="Seleccionar Wisin &amp; Yandel">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">WI</div>
+            <span class="artist-name">Wiz Khalifa</span>
+            <button type="button" class="" data-name="Wiz Khalifa" aria-pressed="false" title="Seleccionar Wiz Khalifa">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">WO</div>
+            <span class="artist-name">Wolfine</span>
+            <button type="button" class="" data-name="Wolfine" aria-pressed="false" title="Seleccionar Wolfine">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">XR</div>
+            <span class="artist-name">Xross</span>
+            <button type="button" class="" data-name="Xross" aria-pressed="false" title="Seleccionar Xross">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">XX</div>
+            <span class="artist-name">XXXTENTACION</span>
+            <button type="button" class="" data-name="XXXTENTACION" aria-pressed="false" title="Seleccionar XXXTENTACION">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">YA</div>
+            <span class="artist-name">Yan Block</span>
+            <button type="button" class="" data-name="Yan Block" aria-pressed="false" title="Seleccionar Yan Block">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">YA</div>
+            <span class="artist-name">Yandel</span>
+            <button type="button" class="" data-name="Yandel" aria-pressed="false" title="Seleccionar Yandel">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">YO</div>
+            <span class="artist-name">Young Miko</span>
+            <button type="button" class="" data-name="Young Miko" aria-pressed="false" title="Seleccionar Young Miko">★</button>
+          </article>
+        
+          <article class="artist">
+            <div class="artist-avatar" aria-label="Foto no disponible">ZI</div>
+            <span class="artist-name">Zion &amp; Lennox</span>
+            <button type="button" class="" data-name="Zion &amp; Lennox" aria-pressed="false" title="Seleccionar Zion &amp; Lennox">★</button>
+          </article>
+        </div>
+  </div>
+  <script>
+    const PHOTO_KEY = "deezer_artistas_fotos_v1";
+    const SELECT_KEY = "artistas_solo_seleccionados";
+    let photos = {};
+    try {
+      photos = JSON.parse(localStorage.getItem(PHOTO_KEY) || "{}");
+    } catch {}
+    const BASE_ARTISTS = [
+      "Alexis Y Fido","Arcángel","Cosculluela","Daddy Yankee","De La Ghetto","DJ Nelson","Don Omar","Farruko","J Alvarez","Jory Boy","Jowell & Randy","Ñejo","Ñengo Flow","Plan B","Tego Calderón","Tito El Bambino","Wisin","Wisin & Yandel","Yandel","Zion & Lennox",
+      "Amenazzy","Anuel AA","Bad Bunny","Becky G","Beele","Blessed","Bryant Myers","Cali Y El Dandee","Cris MJ","Dalex","Darell","Darkiel","Dímelo Flow","Eladio Carrion","FARIANA","Feid","FloyyMenor","Fuego","J. Balvin","JHAYCO","Joey Montana","Justin Quiles","KAROL G","KEVIN ROLDAN","Lenny Tavárez","Lunay","Maluma","Manuel Turizo","Mora","Natti Natasha","Nicky Jam","Nio Garcia","Omar Courtz","Ovy On The Drums","Ozuna","Piso 21","Quevedo","Rauw Alejandro","Reykon","Ryan Castro","Saiko","Sebastián Yatra","Sech","Sinaka","Standly","Tainy","Tobal Mj","W Sound","Wolfine","Yan Block","Young Miko",
+      "Bhavi","C. Tangana","Duki","Emilia","La Zowi","Loyaltty","Lucho SSJ","Luck Ra","Maria Becerra","Milo j","Nicki Nicole","Pablo Chill-E","rels b","ROSALÍA","Seven Kayne","Tiago PZK","TINI","Trueno",
+      "Banda Cuisillos","Banda El Recodo De Cruz Lizárraga","Banda Los Recoditos","Banda Machos","Banda Maguey","Pequeños Musical","Bronco","Calibre 50","Conjunto Primavera","Duelo","Grupo Bryndis","Grupo Firme","La Firma","Liberación","Los Acosta","Los Bukis","Los Cadetes De Linares","Los Caminantes","Los Invasores De Nuevo León","Los Temerarios","Los Tigres Del Norte","Los Tucanes De Tijuana","Pesado","Ramon Ayala Y Sus Bravos Del Norte","Alejandro Fernández","Ana Bárbara","Ana Gabriel","Ariel Camacho","Carín León","Christian Nodal","Fuerza Regida","Joan Sebastian","Pepe Aguilar","Pedro Infante","Peso Pluma","Tito Double P","Vicente Fernández",
+      "Adexe & Nau","Aitana","Alejandro Sanz","Alex Ubago","Amaral","Belinda","Camilo","Chayanne","Enrique Iglesias","Fonseca","Gloria Trevi","Greeicy","Ha-Ash","Iñigo Quintero","Jesse & Joy","Juanes","Julieta Venegas","Kany García","Laura Pausini","Leonel Garcia","Luis Fonsi","Matisse","Melendi","Morat","Nacho","Paulina Rubio","Pedro Capó","Pitizion","Reik","Ricky Martin","Río Roma","Shakira","Sin Bandera","Thalia","Camilo Sesto","Carmen Sevilla","José José","Juan Gabriel","Luis Miguel","Marco Antonio Solís","María Jiménez","Mariana Seoane","Ricardo Arjona","Ricardo Montaner",
+      "Aventura","Carlos Vives","Juan Luis Guerra 4.40","Marc Anthony","Prince Royce","Romeo Santos","Carlos Gardel","Jambao","Los Angeles Azules","Los Kjarkas","Luis Vega","Miguel Morales","Pibes Chorros","Rawayana","UN POCO DE RUIDO",
+      "Adele","Ariana Grande","benny blanco","Beyoncé","Billie Eilish","Bruno Mars","Conan Gray","Demi Lovato","Doja Cat","Dua Lipa","Jennifer Lopez","Jennifer Peña","John Legend","Justin Bieber","Katy Perry","Lady Gaga","Lana Del Rey","Loreen","Ludmilla","Madonna","Michael Jackson","Miley Cyrus","Miriana Conte","Rihanna","Taylor Swift","The Weeknd","V","Bizarrap","Calvin Harris","David Guetta",
+      "2Pac","Cardi B","DMX","Eminem","Snoop Dogg","Wiz Khalifa","XXXTENTACION",
+      "Caifanes","José Madero","Maná","Soda Stereo","Bruce Springsteen","Bryan Adams","Queen","Red Hot Chili Peppers","Sinéad O'Connor",
+      "Amigo de Artistas","Blanca Paloma","Extrano","Pinky SD","Xross",
+      "Explosión Cumbiera","Super Cumbia CHICHA SUREÑOS","Pascualillo Coronado","Cliver y su Grupo Coralí","EL GRAN SAICO Y SU NUEVA GENERACION","Mix Chicha Ecuatoriana","Chacalon Jr","Los Ronisch","Chicha Libre","Agrupación Los Capos","Grupo Genesis","Grupo Maroyu","Bayron Caicedo","Chicha Power Ec","Vico y su Grupo Karicia","CHICHA FUSION","CHICHA ONE"
+    ];
+    let artists = [...new Set([...Object.keys(photos), ...BASE_ARTISTS])].sort((a, b) => a.localeCompare(b, "es"));
+    let selected = new Set(JSON.parse(localStorage.getItem(SELECT_KEY) || "[]"));
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const stats = document.getElementById("stats");
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char]));
+    }
+
+    function saveSelection() {
+      localStorage.setItem(SELECT_KEY, JSON.stringify([...selected]));
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const visible = artists.filter(name => name.toLowerCase().includes(query));
+      stats.textContent = `${visible.length} artistas · ${selected.size} seleccionados`;
+
+      grid.innerHTML = visible.map(name => {
+        const photo = photos[name];
+        const profile = photo
+          ? `<img class="artist-photo" src="${escapeHtml(photo)}" alt="Foto de ${escapeHtml(name)}" loading="lazy" />`
+          : `<div class="artist-avatar" aria-label="Foto no disponible">${escapeHtml(name.slice(0, 2).toUpperCase())}</div>`;
+        const isSelected = selected.has(name);
+        return `
+          <article class="artist">
+            ${profile}
+            <span class="artist-name">${escapeHtml(name)}</span>
+            <button type="button" class="${isSelected ? "selected" : ""}" data-name="${escapeHtml(name)}" aria-pressed="${isSelected}" title="${isSelected ? "Deseleccionar" : "Seleccionar"} ${escapeHtml(name)}">★</button>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          const name = button.dataset.name;
+          if (selected.has(name)) selected.delete(name);
+          else selected.add(name);
+          saveSelection();
+          render();
+        });
+      });
+    }
+
+    document.getElementById("selectAll").addEventListener("click", () => {
+      const query = search.value.trim().toLowerCase();
+      artists.filter(name => name.toLowerCase().includes(query)).forEach(name => selected.add(name));
+      saveSelection();
+      render();
+    });
+    document.getElementById("clearAll").addEventListener("click", () => {
+      selected.clear();
+      saveSelection();
+      render();
+    });
+    search.addEventListener("input", render);
+    render();
+  </script>
+
+
+</body>

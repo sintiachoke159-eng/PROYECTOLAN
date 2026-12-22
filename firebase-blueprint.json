@@ -1,0 +1,519 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account preferences and playback settings stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name from Google profile.",
+          "maxLength": 120
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google profile photo URL.",
+          "maxLength": 512
+        },
+        "language": {
+          "type": "string",
+          "enum": ["es", "en"]
+        },
+        "compactRows": {
+          "type": "boolean"
+        },
+        "crossfadeSeconds": {
+          "type": "number",
+          "description": "Crossfade duration in seconds (0 to 32)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "language", "compactRows", "crossfadeSeconds", "createdAt", "updatedAt"]
+    },
+    "LocalTrackMeta": {
+      "title": "LocalTrackMeta",
+      "description": "Cloud-synced metadata for a locally stored audio file (never contains binary audio blobs).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "trackId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_:\\-]+$",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "artist": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "album": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "durationMs": {
+          "type": "number"
+        },
+        "tags": {
+          "type": "array"
+        },
+        "artistImageUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "liked": {
+          "type": "boolean"
+        },
+        "addedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "trackId", "name", "artist", "fileName", "mimeType", "sizeBytes", "durationMs", "liked", "addedAt", "updatedAt"]
+    },
+    "LocalPlaylist": {
+      "title": "LocalPlaylist",
+      "description": "User-created local playlist referencing local track IDs.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "playlistId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "trackIds": {
+          "type": "array",
+          "description": "Local track IDs included in the playlist (max 100 items, each max 128 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "playlistId", "name", "trackIds", "createdAt", "updatedAt"]
+    },
+    "PlayHistoryEntry": {
+      "title": "PlayHistoryEntry",
+      "description": "Cloud-synced playback history entry for a track played by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "trackId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "artist": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "source": {
+          "type": "string",
+          "enum": ["local", "drive"]
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "durationMs": {
+          "type": "number"
+        },
+        "playedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "trackId", "name", "artist", "source", "durationMs", "playedAt"]
+    },
+    "AccessConfig": {
+      "title": "AccessConfig",
+      "description": "Global access control state managed exclusively by the app admin.",
+      "type": "object",
+      "properties": {
+        "locked": {
+          "type": "boolean"
+        },
+        "requireAllowlist": {
+          "type": "boolean"
+        },
+        "lockMessage": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["locked", "requireAllowlist", "updatedAt"]
+    },
+    "AccessUser": {
+      "title": "AccessUser",
+      "description": "Admin-managed user access entry keyed by SHA-256 hash of the lowercased email.",
+      "type": "object",
+      "properties": {
+        "emailLower": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["allowed", "blocked"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["emailLower", "status", "updatedAt"]
+    },
+    "AudioCatalogEntry": {
+      "title": "AudioCatalogEntry",
+      "description": "Permanent owner-only analyzed audio fingerprint record (waveform metrics + BPM/key/energy/cue, never contains audio blobs or base64).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "entryId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "artist": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "album": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "genre": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "format": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "sampleRate": {
+          "type": "number"
+        },
+        "channels": {
+          "type": "number"
+        },
+        "bitDepth": {
+          "type": "number"
+        },
+        "peakDbfs": {
+          "type": "number"
+        },
+        "truePeakDbfs": {
+          "type": "number"
+        },
+        "rmsDbfs": {
+          "type": "number"
+        },
+        "crestFactorDb": {
+          "type": "number"
+        },
+        "clippingPercent": {
+          "type": "number"
+        },
+        "clippingProbable": {
+          "type": "boolean"
+        },
+        "bpm": {
+          "type": "number"
+        },
+        "musicalKey": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "camelot": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "energy": {
+          "type": "number"
+        },
+        "valence": {
+          "type": "number"
+        },
+        "rhythmScore": {
+          "type": "number"
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["fiesta", "alegre", "ritmo", "triste", "chill"]
+        },
+        "cueSec": {
+          "type": "number"
+        },
+        "outroEndSec": {
+          "type": "number"
+        },
+        "analyzedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "entryId", "fileName", "sizeBytes", "analyzedAt", "updatedAt"]
+    },
+    "AutomixEdit": {
+      "title": "AutomixEdit",
+      "description": "Owner-only synced AutoMix edits for a track (trims, fades, cue points, splits, muted regions, loop state).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "trackId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_:\\-]+$",
+          "maxLength": 128
+        },
+        "trimStartSec": { "type": "number" },
+        "trimEndSec": { "type": "number" },
+        "mixOffsetSec": { "type": "number" },
+        "fadeInSec": { "type": "number" },
+        "fadeOutSec": { "type": "number" },
+        "cues": { "type": "array" },
+        "splits": { "type": "array" },
+        "mutedRegions": { "type": "array" },
+        "loopStartSec": { "type": "number" },
+        "loopEndSec": { "type": "number" },
+        "loopEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "trackId", "trimStartSec", "cues", "splits", "mutedRegions", "loopEnabled", "updatedAt"]
+    },
+    "PlaybackState": {
+      "title": "PlaybackState",
+      "description": "Owner-only last active track, playback position, and upcoming queue IDs for cross-device continuity.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "lastTrackId": { "type": "string", "maxLength": 128 },
+        "lastPositionMs": { "type": "number" },
+        "queueTrackIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "lastPositionMs", "queueTrackIds", "updatedAt"]
+    },
+    "DriveConfig": {
+      "title": "DriveConfig",
+      "description": "Owner-only Google Drive folder IDs and backup preferences (never stores OAuth tokens or media blobs).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "folderIds": { "type": "object" },
+        "accountEmail": { "type": "string", "maxLength": 254 },
+        "autoBackupEnabled": { "type": "boolean" },
+        "onSaveProject": { "type": "boolean" },
+        "intervalMinutes": { "type": "number" },
+        "includedFolders": { "type": "array" },
+        "includeAudio": { "type": "boolean" },
+        "includeVideo": { "type": "boolean" },
+        "includeImages": { "type": "boolean" },
+        "includeProjects": { "type": "boolean" },
+        "maxVersions": { "type": "number" },
+        "lastBackupAt": { "type": "string", "maxLength": 64 },
+        "lastSyncAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "folderIds",
+        "autoBackupEnabled",
+        "onSaveProject",
+        "intervalMinutes",
+        "includedFolders",
+        "includeAudio",
+        "includeVideo",
+        "includeImages",
+        "includeProjects",
+        "maxVersions",
+        "updatedAt"
+      ]
+    },
+    "DriveSyncRecord": {
+      "title": "DriveSyncRecord",
+      "description": "Owner-only sync mapping between a local item and a Google Drive file ID (metadata only).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "localId": { "type": "string", "maxLength": 128 },
+        "driveFileId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 240 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "folderKey": { "type": "string", "maxLength": 40 },
+        "sizeBytes": { "type": "number" },
+        "modifiedAt": { "type": "string", "maxLength": 64 },
+        "contentHash": { "type": "string", "maxLength": 128 },
+        "version": { "type": "number" },
+        "syncState": { "type": "string", "enum": ["synced", "pending", "uploading", "conflict", "error"] },
+        "lastBackupAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "localId", "driveFileId", "name", "mimeType", "folderKey", "sizeBytes", "modifiedAt", "version", "syncState", "updatedAt"]
+    },
+    "DriveBackup": {
+      "title": "DriveBackup",
+      "description": "Owner-only index record for a backup snapshot stored in Google Drive.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "driveFileId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 240 },
+        "kind": { "type": "string", "enum": ["automatic", "manual"] },
+        "sizeBytes": { "type": "number" },
+        "version": { "type": "number" },
+        "itemCount": { "type": "number" },
+        "contentHash": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "driveFileId", "name", "kind", "sizeBytes", "version", "itemCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Owner-only private user preferences and playback settings."
+    },
+    "/users/{userId}/localMeta/{trackId}": {
+      "schema": { "$ref": "LocalTrackMeta" },
+      "description": "Owner-only synced metadata, artist tags, and favorite flag for local audio tracks."
+    },
+    "/users/{userId}/localPlaylists/{playlistId}": {
+      "schema": { "$ref": "LocalPlaylist" },
+      "description": "Owner-only custom local playlists."
+    },
+    "/users/{userId}/playHistory/{entryId}": {
+      "schema": { "$ref": "PlayHistoryEntry" },
+      "description": "Owner-only recent listening history entries."
+    },
+    "/users/{userId}/audioCatalog/{entryId}": {
+      "schema": { "$ref": "AudioCatalogEntry" },
+      "description": "Owner-only permanent analyzed audio fingerprint catalog for instant recognition."
+    },
+    "/users/{userId}/automixEdits/{editId}": {
+      "schema": { "$ref": "AutomixEdit" },
+      "description": "Owner-only synced AutoMix non-destructive edits and cue points per track."
+    },
+    "/users/{userId}/playbackState/{stateId}": {
+      "schema": { "$ref": "PlaybackState" },
+      "description": "Owner-only last played track, position, and queue state (stateId == 'current')."
+    },
+    "/users/{userId}/driveConfig/{configId}": {
+      "schema": { "$ref": "DriveConfig" },
+      "description": "Owner-only Google Drive folder mapping and backup settings (configId == 'default')."
+    },
+    "/users/{userId}/driveSyncRecords/{recordId}": {
+      "schema": { "$ref": "DriveSyncRecord" },
+      "description": "Owner-only local-to-Drive synchronization metadata index."
+    },
+    "/users/{userId}/driveBackups/{backupId}": {
+      "schema": { "$ref": "DriveBackup" },
+      "description": "Owner-only backup snapshot history stored in Google Drive."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "AccessConfig" },
+      "description": "Publicly readable access lock configuration (configId == 'access'), writable strictly by admin."
+    },
+    "/accessUsers/{entryId}": {
+      "schema": { "$ref": "AccessUser" },
+      "description": "Admin-managed allowlist and blocklist entries indexed by email SHA-256 hash."
+    }
+  }
+}

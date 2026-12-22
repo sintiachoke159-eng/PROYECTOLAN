@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-21T21:27:57.823Z",
+  "favorites": [],
+  "playlists": [
+    {
+      "id": "pl-liked",
+      "title": "Música que me gusta",
+      "creator": "Lista creada automáticamente",
+      "tracks": []
+    },
+    {
+      "id": "pl-anuel",
+      "title": "Todas las canciones de Anuel AA",
+      "creator": "Artista destacado",
+      "queryHint": "anuel aa",
+      "tracks": []
+    },
+    {
+      "id": "pl-baladas",
+      "title": "Baladas del recuerdo",
+      "creator": "Lista oficial",
+      "queryHint": "baladas del recuerdo espanol",
+      "tracks": []
+    },
+    {
+      "id": "pl-mixclup",
+      "title": "mix clup",
+      "creator": "Mix destacado",
+      "queryHint": "electronic club dance mix",
+      "tracks": []
+    },
+    {
+      "id": "pl-rkt",
+      "title": "RKT CHILL Y TURREO 2026",
+      "creator": "Mix destacado",
+      "queryHint": "rkt cumbia turreo",
+      "tracks": []
+    },
+    {
+      "id": "pl-romantico",
+      "title": "Romantico 2026",
+      "creator": "Lista sugerida",
+      "queryHint": "baladas romanticas latino",
+      "tracks": []
+    }
+  ]
+}

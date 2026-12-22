@@ -1,0 +1,550 @@
+struct Palette {
+    vec3 bg;
+    vec3 topBar;
+    vec3 topBarText;
+    vec3 barAccent;
+    vec3 barAccent2;
+    vec3 grid;
+    vec3 turq;
+    vec3 turqDim;
+    vec3 blueShad;
+    vec3 lemon;
+    vec3 clip;
+    vec3 text;
+    vec3 textDim;
+};
+
+Palette getPalette(int themeId) {
+    Palette p;
+    if (themeId == 1) {
+        p.bg         = vec3(0.92, 0.95, 0.97);
+        p.topBar     = vec3(0.08, 0.34, 0.42);
+        p.topBarText = vec3(0.96, 0.99, 1.00);
+        p.barAccent  = vec3(1.00, 0.86, 0.28);
+        p.barAccent2 = vec3(0.42, 0.96, 0.90);
+        p.grid       = vec3(0.74, 0.82, 0.86);
+        p.turq       = vec3(0.00, 0.48, 0.54);
+        p.turqDim    = vec3(0.24, 0.64, 0.68);
+        p.blueShad   = vec3(0.14, 0.34, 0.52);
+        p.lemon      = vec3(0.86, 0.42, 0.00);
+        p.clip       = vec3(0.88, 0.14, 0.12);
+        p.text       = vec3(0.06, 0.20, 0.26);
+        p.textDim    = vec3(0.30, 0.46, 0.52);
+    } else if (themeId == 2) {
+        p.bg         = vec3(0.032, 0.016, 0.038);
+        p.topBar     = vec3(0.280, 0.105, 0.210);
+        p.topBarText = vec3(0.950, 0.880, 0.840);
+        p.barAccent  = vec3(0.980, 0.800, 0.420);
+        p.barAccent2 = vec3(0.940, 0.540, 0.480);
+        p.grid       = vec3(0.190, 0.095, 0.175);
+        p.turq       = vec3(0.910, 0.520, 0.260);
+        p.turqDim    = vec3(0.520, 0.190, 0.320);
+        p.blueShad   = vec3(0.180, 0.055, 0.240);
+        p.lemon      = vec3(0.970, 0.850, 0.520);
+        p.clip       = vec3(0.960, 0.260, 0.320);
+        p.text       = vec3(0.930, 0.810, 0.720);
+        p.textDim    = vec3(0.580, 0.390, 0.460);
+    } else {
+        p.bg         = vec3(0.008, 0.014, 0.022);
+        p.topBar     = vec3(0.045, 0.240, 0.310);
+        p.topBarText = vec3(0.880, 0.980, 0.960);
+        p.barAccent  = vec3(0.960, 0.940, 0.320);
+        p.barAccent2 = vec3(0.240, 0.960, 0.880);
+        p.grid       = vec3(0.080, 0.320, 0.380);
+        p.turq       = vec3(0.140, 0.920, 0.850);
+        p.turqDim    = vec3(0.040, 0.480, 0.520);
+        p.blueShad   = vec3(0.025, 0.160, 0.340);
+        p.lemon      = vec3(0.940, 0.950, 0.340);
+        p.clip       = vec3(0.960, 0.320, 0.240);
+        p.text       = vec3(0.760, 0.940, 0.920);
+        p.textDim    = vec3(0.380, 0.640, 0.680);
+    }
+    return p;
+}
+
+vec3 specColormap(float v, Palette pal, int themeId) {
+    v = clamp(v, 0.0, 1.0);
+    if (themeId == 1) {
+        vec3 c = mix(vec3(0.88, 0.93, 0.96), vec3(0.12, 0.62, 0.68), smoothstep(0.0, 0.35, v));
+        c = mix(c, vec3(0.05, 0.24, 0.52), smoothstep(0.30, 0.68, v));
+        return mix(c, vec3(0.92, 0.42, 0.02), smoothstep(0.65, 1.0, v));
+    }
+    if (themeId == 2) {
+        vec3 c = mix(pal.bg, vec3(0.24, 0.07, 0.30), smoothstep(0.0, 0.26, v));
+        c = mix(c, vec3(0.62, 0.16, 0.32), smoothstep(0.22, 0.54, v));
+        c = mix(c, vec3(0.91, 0.50, 0.22), smoothstep(0.50, 0.82, v));
+        return mix(c, vec3(0.98, 0.88, 0.58), smoothstep(0.78, 1.0, v));
+    }
+    vec3 c = mix(pal.bg, pal.blueShad, smoothstep(0.0, 0.28, v));
+    c = mix(c, pal.turqDim, smoothstep(0.22, 0.60, v));
+    c = mix(c, pal.turq, smoothstep(0.55, 0.85, v));
+    return mix(c, pal.lemon, smoothstep(0.82, 1.0, v));
+}
+
+vec3 tintEcho(vec3 rawEcho, Palette pal, int themeId) {
+    float lum = dot(rawEcho, vec3(0.333));
+    if (themeId == 2) {
+        float isPeak = smoothstep(0.15, 0.55, rawEcho.r - rawEcho.b * 0.5);
+        return mix(mix(pal.turqDim, pal.turq, 0.65) * lum * 1.15, pal.lemon * lum * 1.15, isPeak);
+    }
+    return rawEcho;
+}
+
+// --- TRUE SDF + fwidth() AA TEXT ENGINE ---
+float drawCharAA(int ch, vec2 px, vec2 pos, vec2 size) {
+
+    vec2 uv = (px - pos) / size;
+    if (uv.x <= 0.0 || uv.x >= 1.0 || uv.y <= 0.0 || uv.y >= 1.0) return 0.0;
+    vec2 charUV = vec2(uv.x * 0.56 + 0.22, uv.y);
+    vec2 atlasUV = (vec2(float(ch & 15), float(15 - (ch >> 4))) + charUV) * 0.0625;
+    float sdf = textureLod(iChannel1, atlasUV, 0.0).a;
+    float w = max(fwidth(sdf) * 0.85, 0.025);
+    float edge = 0.505 - clamp((11.0 - size.y) * 0.008, 0.0, 0.035);
+    return 1.0 - smoothstep(edge - w, edge + w, sdf);
+}
+
+float printStr16(ivec4 c0, ivec4 c1, ivec4 c2, ivec4 c3, vec2 px, vec2 pos, float h) {
+    if (px.y < pos.y || px.y > pos.y + h) return 0.0;
+    vec2 sz = vec2(h * 0.62, h);
+    float relX = px.x - pos.x;
+    if (relX < 0.0 || relX >= sz.x * 16.0) return 0.0;
+    int idx = int(relX / sz.x);
+    int ch = (idx < 4) ? ((idx == 0) ? c0.x : (idx == 1) ? c0.y : (idx == 2) ? c0.z : c0.w)
+           : (idx < 8) ? ((idx == 4) ? c1.x : (idx == 5) ? c1.y : (idx == 6) ? c1.z : c1.w)
+           : (idx < 12) ? ((idx == 8) ? c2.x : (idx == 9) ? c2.y : (idx == 10) ? c2.z : c2.w)
+           : ((idx == 12) ? c3.x : (idx == 13) ? c3.y : (idx == 14) ? c3.z : c3.w);
+    return (ch <= 32) ? 0.0 : drawCharAA(ch, px, pos + vec2(float(idx) * sz.x, 0.0), sz);
+}
+
+float printInt(int val, int minDigits, vec2 px, vec2 pos, float h) {
+    if (px.y < pos.y || px.y > pos.y + h) return 0.0;
+    vec2 sz = vec2(h * 0.62, h);
+    bool neg = val < 0;
+    int v = abs(val);
+    int numDigits = max((v >= 10000) ? 5 : (v >= 1000) ? 4 : (v >= 100) ? 3 : (v >= 10) ? 2 : 1, minDigits);
+    float relX = px.x - pos.x;
+    if (relX < 0.0 || relX >= sz.x * float(numDigits + (neg ? 1 : 0))) return 0.0;
+    int idx = int(relX / sz.x);
+    int ch = 45;
+    if (!neg || idx > 0) {
+        int dPos = numDigits - 1 - (idx - (neg ? 1 : 0));
+        int div = (dPos == 4) ? 10000 : (dPos == 3) ? 1000 : (dPos == 2) ? 100 : (dPos == 1) ? 10 : 1;
+        ch = 48 + ((v / div) % 10);
+    }
+    return drawCharAA(ch, px, pos + vec2(float(idx) * sz.x, 0.0), sz);
+}
+
+float printFloat1(float val, vec2 px, vec2 pos, float h) {
+    if (px.y < pos.y || px.y > pos.y + h) return 0.0;
+    vec2 sz = vec2(h * 0.62, h);
+    bool neg = val < -0.04;
+    int v = int(round(abs(val) * 10.0));
+    int whole = v / 10;
+    float x = pos.x;
+    float m = 0.0;
+    if (neg) { m = drawCharAA(45, px, vec2(x, pos.y), sz); x += sz.x; }
+    m = max(m, printInt(whole, 1, px, vec2(x, pos.y), h));
+    x += ((whole >= 10) ? 2.0 : 1.0) * sz.x;
+    m = max(m, drawCharAA(46, px, vec2(x, pos.y), sz));
+    return max(m, drawCharAA(48 + (v % 10), px, vec2(x + sz.x, pos.y), sz));
+}
+
+float printTimecode(float tSec, vec2 px, vec2 pos, float h) {
+    if (px.y < pos.y || px.y > pos.y + h) return 0.0;
+    vec2 sz = vec2(h * 0.62, h);
+    float relX = px.x - pos.x;
+    if (relX < 0.0 || relX >= sz.x * 8.0) return 0.0;
+    int idx = int(relX / sz.x);
+    int totalMs = int(max(tSec, 0.0) * 100.0);
+    int mins = (totalMs / 6000) % 100;
+    int sec  = (totalMs / 100) % 60;
+    int ms   = totalMs % 100;
+    int ch = (idx == 2 || idx == 5) ? 58
+           : (idx == 0) ? (48 + mins / 10) : (idx == 1) ? (48 + mins % 10)
+           : (idx == 3) ? (48 + sec / 10)  : (idx == 4) ? (48 + sec % 10)
+           : (idx == 6) ? (48 + ms / 10)   : (48 + ms % 10);
+    return drawCharAA(ch, px, pos + vec2(float(idx) * sz.x, 0.0), sz);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 R = iResolution.xy;
+    vec2 uv = fragCoord / R;
+    Layout L = getLayout(R);
+
+    vec4 bpmState   = texelFetch(iChannel2, ivec2(0, 1), 0);
+    vec4 themeState = texelFetch(iChannel2, ivec2(1, 1), 0);
+    vec4 meterState = texelFetch(iChannel2, ivec2(2, 1), 0);
+
+    float curSpd = texelFetch(iChannel0, ivec2(513, 0), 0).r;
+    if (curSpd < MIN_SPD || curSpd > MAX_SPD) curSpd = DEF_SCROLL_SPD;
+    float savedDbgX = texelFetch(iChannel0, ivec2(514, 0), 0).r;
+
+    int themeId = int(round(themeState.r));
+    Palette pal = getPalette(themeId);
+    vec3 col = pal.bg;
+
+    vec2 sSize = L.sPlotMax - L.sPlotMin;
+    float normY = (iMouse.y > 0.0 && iMouse.y < R.y - 26.0)
+        ? clamp((iMouse.y - L.sPlotMin.y) / max(sSize.y, 1.0), 0.0, 1.0)
+        : (DEF_POW - MIN_POW) / (MAX_POW - MIN_POW);
+    float curPow = mix(MIN_POW, MAX_POW, normY);
+
+    float trackTime = iChannelTime[0] > 0.0 ? iChannelTime[0] : iTime;
+    int curBpm = int(round(bpmState.b));
+    float quarterPulse = pow(1.0 - fract(trackTime * (float(max(curBpm, 60)) * 0.0166667)), 1.6);
+
+    float instPkNorm  = clamp(themeState.b, 0.001, 1.0);
+    float instRmsNorm = clamp(themeState.a, 0.001, 1.0);
+    float pkHoldNorm  = clamp(meterState.r, 0.001, 1.0);
+
+    // =========================================================
+    // 1. TOP STATUS BAR
+    // =========================================================
+    vec2 topMin = vec2(L.pad, R.y - L.pad - L.topBarH);
+    vec2 topMax = vec2(R.x - L.pad, R.y - L.pad);
+    if (fragCoord.x >= topMin.x && fragCoord.x <= topMax.x && fragCoord.y >= topMin.y && fragCoord.y <= topMax.y) {
+        col = (fragCoord.x <= topMin.x + 4.0) ? pal.barAccent : pal.topBar;
+        float ty = topMin.y + 5.0;
+        float th = 10.5;
+        float cw = th * 0.62;
+
+        col = mix(col, pal.topBarText, printStr16(ivec4(83,80,69,67), ivec4(84,82,65,76), ivec4(32,85,78,73), ivec4(84,0,0,0), fragCoord, vec2(topMin.x + 12.0, ty), 11.5));
+
+        float rx = topMax.x - 10.0;
+        rx -= 5.0 * cw;
+        ivec4 thLbl0 = (themeId == 1) ? ivec4(32,32,68,65) : (themeId == 2) ? ivec4(65,77,66,69) : ivec4(78,73,71,72);
+        ivec4 thLbl1 = (themeId == 1) ? ivec4(89,0,0,0)    : (themeId == 2) ? ivec4(82,0,0,0)    : ivec4(84,0,0,0);
+        col = mix(col, pal.barAccent, printStr16(thLbl0, thLbl1, ivec4(0), ivec4(0), fragCoord, vec2(rx, ty), th));
+
+        rx -= (9.0 * cw + 14.0);
+        col = mix(col, pal.topBarText, printStr16(ivec4(83,67,65,76), ivec4(69,32,0,0), ivec4(0), ivec4(0), fragCoord, vec2(rx, ty), th));
+        col = mix(col, pal.barAccent, printFloat1(curPow, fragCoord, vec2(rx + 6.0 * cw, ty), th));
+
+        rx -= (11.0 * cw + 14.0);
+        col = mix(col, pal.topBarText, printStr16(ivec4(83,67,82,79), ivec4(76,76,32,0), ivec4(0), ivec4(0), fragCoord, vec2(rx, ty), th));
+        col = mix(col, pal.barAccent, printFloat1(curSpd, fragCoord, vec2(rx + 7.0 * cw, ty), th));
+        col = mix(col, pal.topBarText, drawCharAA(88, fragCoord, vec2(rx + 10.0 * cw, ty), vec2(cw, th)));
+        rx -= (12.0 * cw + 14.0);
+        col = mix(col, pal.topBarText, printStr16(ivec4(82,77,83,32), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(rx, ty), th));
+        col = mix(col, pal.barAccent2, printFloat1(mix(-60.0, 0.0, instRmsNorm), fragCoord, vec2(rx + 4.0 * cw, ty), th));
+        col = mix(col, pal.topBarText, printStr16(ivec4(100,66,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(rx + 10.0 * cw, ty), th));
+        rx -= (13.0 * cw + 14.0);
+        col = mix(col, pal.topBarText, printStr16(ivec4(80,69,65,75), ivec4(32,0,0,0), ivec4(0), ivec4(0), fragCoord, vec2(rx, ty), th));
+        col = mix(col, pal.barAccent, printFloat1(mix(-60.0, 0.0, pkHoldNorm), fragCoord, vec2(rx + 5.0 * cw, ty), th));
+        col = mix(col, pal.topBarText, printStr16(ivec4(100,66,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(rx + 11.0 * cw, ty), th));
+        rx -= (17.0 * cw + 14.0);
+        col = mix(col, pal.topBarText, printStr16(ivec4(84,73,77,69), ivec4(67,79,68,69), ivec4(32,0,0,0), ivec4(0), fragCoord, vec2(rx, ty), th));
+        col = mix(col, pal.barAccent, printTimecode(trackTime, fragCoord, vec2(rx + 9.0 * cw, ty), th));
+        rx -= (7.0 * cw + 14.0);
+        vec3 bpmCol = mix(pal.topBarText, pal.barAccent, quarterPulse);
+        col = mix(col, bpmCol, printInt(curBpm, 3, fragCoord, vec2(rx, ty), th));
+        col = mix(col, bpmCol, printStr16(ivec4(66,80,77,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(rx + 4.0 * cw, ty), th));
+        fragColor = vec4(col, 1.0);
+        return;
+    }
+
+    // =========================================================
+    // 2. BOTTOM STATUS BAR
+    // =========================================================
+    vec2 botMin = vec2(L.pad, L.pad);
+    vec2 botMax = vec2(R.x - L.pad, L.pad + L.botBarH);
+    if (fragCoord.x >= botMin.x && fragCoord.x <= botMax.x && fragCoord.y >= botMin.y && fragCoord.y <= botMax.y) {
+        col = (fragCoord.x <= botMin.x + 3.0) ? pal.barAccent2 : pal.topBar;
+        float by = botMin.y + 2.5;
+        float bh = 9.5;
+        float bcw = bh * 0.62;
+        col = mix(col, pal.topBarText, printStr16(ivec4(83,82,32,52), ivec4(52,46,49,75), ivec4(72,90,32,32), ivec4(0), fragCoord, vec2(botMin.x + 10.0, by), bh));
+        col = mix(col, pal.barAccent, printStr16(ivec4(70,70,84,32), ivec4(53,49,50,0), ivec4(0), ivec4(0), fragCoord, vec2(botMin.x + 92.0, by), bh));
+        float brx = botMax.x - (35.0 * bcw + 10.0);
+        col = mix(col, pal.topBarText, printStr16(ivec4(83,72,73,70), ivec4(84,43,88,58), ivec4(83,67,82,79), ivec4(76,76,32,32), fragCoord, vec2(brx, by), bh));
+        col = mix(col, pal.barAccent, printStr16(ivec4(89,58,83,67), ivec4(65,76,69,32), ivec4(32,84,79,80), ivec4(58,84,72,69), fragCoord, vec2(brx + 16.0 * bcw, by), bh));
+        col = mix(col, pal.barAccent, printStr16(ivec4(77,69,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(brx + 32.0 * bcw, by), bh));
+        brx -= 95.0;
+        col = mix(col, pal.topBarText, printInt(int(R.x), 1, fragCoord, vec2(brx, by), bh));
+        col = mix(col, pal.topBarText, drawCharAA(120, fragCoord, vec2(brx + 28.0, by), vec2(bcw, bh)));
+        col = mix(col, pal.topBarText, printInt(int(R.y), 1, fragCoord, vec2(brx + 36.0, by), bh));
+        fragColor = vec4(col, 1.0);
+        return;
+    }
+
+    // =========================================================
+    // 3. LEFT COLUMN MODULES
+    // =========================================================
+    vec2 l1Max = vec2(L.col1R, L.workTop);
+    vec2 l1Min = vec2(L.col1L, L.workTop - L.lH1);
+    vec2 wPlotMin = vec2(L.leftPlotX0, l1Min.y + 8.0);
+    vec2 wPlotMax = vec2(L.leftPlotX1, l1Max.y - L.headH);
+    vec2 l2Max = vec2(L.col1R, l1Min.y - L.gap);
+    vec2 l2Min = vec2(L.col1L, l2Max.y - L.lH2);
+    // Reserve top 15px inside L2 for header & BPM readout
+    vec2 bPlotMin = vec2(L.leftPlotX0, l2Min.y + 3.0);
+    vec2 bPlotMax = vec2(L.leftPlotX1, l2Max.y - 16.0);
+    vec2 l3Max = vec2(L.col1R, l2Min.y - L.gap);
+    vec2 l3Min = vec2(L.col1L, L.workBot);
+    if (fragCoord.x >= L.col1L && fragCoord.x <= L.col1R && fragCoord.y >= L.workBot && fragCoord.y <= L.workTop) {
+        // --- L1: WAVEFORM HISTORY + TIMECODE IN HEADER + dBFS ABOVE CLIP ---
+        if (fragCoord.y >= l1Min.y - 6.0 && fragCoord.y <= l1Max.y) {
+            float headY = l1Max.y - 13.0;
+            col = mix(col, pal.textDim, printStr16(ivec4(65,117,100,105), ivec4(111,32,84,105), ivec4(109,101,98,97), ivec4(115,101,0,0), fragCoord, vec2(L.col1L + 2.0, headY), 11.5));
+            // Timecode aligned right in header row (no overlap with waveform)
+            float tcH = 12.5;
+            float tcW = 8.0 * (tcH * 0.62);
+            col = mix(col, pal.text, printTimecode(trackTime, fragCoord, vec2(wPlotMax.x - tcW, headY - 0.5), tcH));
+            vec2 wSize = wPlotMax - wPlotMin;
+            for (int i = -3; i <= 3; i++) {
+                float py = wPlotMin.y + (0.5 + float(i) * 0.14) * wSize.y;
+                if (fragCoord.x < wPlotMin.x) col = mix(col, pal.textDim, printFloat1(float(i) * 0.2, fragCoord, vec2(L.col1L + 2.0, py - 4.5), 9.0));
+                else if (fragCoord.x <= wPlotMax.x && fragCoord.y >= wPlotMin.y && fragCoord.y <= wPlotMax.y) {
+                    col = mix(col, pal.grid, (1.0 - smoothstep(0.4, 1.2, abs(fragCoord.y - py))) * (i == 0 ? 0.55 : 0.22));
+                }
+            }
+            // "AMP" centered vertically between bottom of L1 scale and top of L2
+            if (fragCoord.x < wPlotMin.x) {
+                col = mix(col, pal.lemon, printStr16(ivec4(65,77,80,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(L.col1L + 5.0, l1Min.y - 2.0), 8.0));
+            }
+            if (fragCoord.x >= wPlotMin.x && fragCoord.x <= wPlotMax.x && fragCoord.y >= wPlotMin.y && fragCoord.y <= wPlotMax.y) {
+                vec4 hist = texture(iChannel0, vec2((fragCoord.x - wPlotMin.x + (R.x - L.leftPlotW)) / R.x, 0.84));
+                float distC = abs(((fragCoord.y - wPlotMin.y) / wSize.y) - 0.5) * 2.0;
+                col = mix(col, pal.turqDim, (1.0 - smoothstep(hist.r * 0.85 - 0.015, hist.r * 0.85 + 0.015, distC)) * 0.75);
+                col = mix(col, mix(pal.turq, pal.lemon, smoothstep(0.55, 0.85, distC)), (1.0 - smoothstep(hist.g * 0.85 - 0.015, hist.g * 0.85 + 0.015, distC)) * 0.95);
+            }
+            // Master dBFS Meter + Clip Square + "dBFS" Label ABOVE Clip Square
+            vec2 dbMMin = vec2(wPlotMax.x + 8.0, wPlotMin.y);
+            vec2 dbMMax = vec2(wPlotMax.x + 17.0, wPlotMax.y - 12.0);
+            float dbMH = dbMMax.y - dbMMin.y;
+            // "dBFS" positioned directly above the clip indicator
+            col = mix(col, pal.lemon, printStr16(ivec4(100,66,70,83), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(dbMMin.x - 1.0, wPlotMax.y + 4.0), 8.0));
+            if (fragCoord.x >= dbMMin.x && fragCoord.x <= dbMMax.x && fragCoord.y >= dbMMax.y + 3.0 && fragCoord.y <= wPlotMax.y) {
+                col = mix(pal.grid * 0.6, pal.clip, smoothstep(0.0, 0.3, meterState.b));
+            }
+            if (fragCoord.x >= dbMMin.x && fragCoord.x <= dbMMax.x && fragCoord.y >= dbMMin.y && fragCoord.y <= dbMMax.y) {
+                float mY = (fragCoord.y - dbMMin.y) / dbMH;
+                col = mix(pal.bg, pal.grid, 0.35);
+                if (mY <= instPkNorm)  col = mix(col, pal.turqDim, 0.75);
+                if (mY <= instRmsNorm) col = mix(col, pal.turq, 0.95);
+                if (abs(mY - pkHoldNorm) * dbMH < 1.8 && pkHoldNorm > 0.02) col = pal.lemon;
+            }
+            if (fragCoord.x > dbMMax.x && fragCoord.y >= dbMMin.y - 4.0 && fragCoord.y <= dbMMax.y + 4.0) {
+                for (int i = 0; i <= 3; i++) col = mix(col, pal.textDim, printInt(-60 + i * 20, 1, fragCoord, vec2(dbMMax.x + 2.0, dbMMin.y + (float(i) * 0.3333) * dbMH - 4.0), 8.0));
+            }
+        }
+        // --- L2: BEAT CLICK ANALYZER (Header row with smaller BPM + 10% smaller LED square) ---
+        else if (fragCoord.y >= l2Min.y && fragCoord.y <= l2Max.y) {
+            float l2HeadY = l2Max.y - 12.5;
+            col = mix(col, pal.textDim, printStr16(ivec4(66,101,97,116), ivec4(32,47,32,67), ivec4(108,105,99,107), ivec4(0), fragCoord, vec2(L.col1L + 2.0, l2HeadY), 10.5));
+            // Smaller BPM readout (12.5px) + 10% smaller LED square (10.8px) in header row
+            float bpmH = 12.5;
+            float bpmCharW = bpmH * 0.62;
+            float sqSize = 10.8; // 10% smaller than 12.0
+            float sqGap = 5.0;
+            vec2 bpmPos = vec2(bPlotMax.x - (7.0 * bpmCharW + sqGap + sqSize), l2HeadY - 0.5);
+            col = mix(col, mix(pal.text, pal.lemon, quarterPulse * 0.7), printInt(curBpm, 3, fragCoord, bpmPos, bpmH));
+            col = mix(col, pal.textDim, printStr16(ivec4(66,80,77,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, bpmPos + vec2(4.0 * bpmCharW, 0.0), bpmH));
+            vec2 sqD = abs(fragCoord - vec2(bPlotMax.x - sqSize * 0.5, bpmPos.y + bpmH * 0.5)) - vec2(sqSize * 0.5);
+            col = mix(col, mix(mix(pal.bg, pal.grid, 0.45), pal.lemon, quarterPulse), 1.0 - smoothstep(-0.5, 0.5, max(sqD.x, sqD.y)));
+            if (fragCoord.x < bPlotMin.x && fragCoord.y <= bPlotMax.y) {
+                col = mix(col, pal.textDim, printStr16(ivec4(72,73,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(L.col1L + 6.0, bPlotMax.y - 9.0), 8.5));
+                col = mix(col, pal.textDim, printStr16(ivec4(77,68,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(L.col1L + 6.0, 0.5 * (bPlotMin.y + bPlotMax.y) - 4.0), 8.5));
+                col = mix(col, pal.textDim, printStr16(ivec4(76,79,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(L.col1L + 6.0, bPlotMin.y + 1.0), 8.5));
+            } else if (fragCoord.x >= bPlotMin.x && fragCoord.x <= bPlotMax.x && fragCoord.y >= bPlotMin.y && fragCoord.y <= bPlotMax.y) {
+                vec2 bUV = (fragCoord - bPlotMin) / (bPlotMax - bPlotMin);
+                float transient = texture(iChannel0, vec2((fragCoord.x - bPlotMin.x + (R.x - L.leftPlotW)) / R.x, mix(0.505, 0.675, bUV.y))).r;
+                col = mix(col, pal.grid, (1.0 - smoothstep(0.4, 1.1, abs(fract(bUV.y * 8.0) - 0.5) * (bPlotMax.y - bPlotMin.y) * 0.125)) * 0.28);
+                if (transient > 0.12) col = mix(col, mix(pal.turq, pal.lemon, smoothstep(0.45, 0.85, transient)), aaDotGrid(fragCoord - bPlotMin, 3.5, 0.9) * clamp(transient * 1.5, 0.0, 1.0));
+            } else if (fragCoord.x > bPlotMax.x && fragCoord.y <= bPlotMax.y) {
+                vec2 kpMin = vec2(bPlotMax.x + 8.0, bPlotMin.y);
+                vec2 kpMax = vec2(bPlotMax.x + 17.0, bPlotMax.y);
+                if (fragCoord.x >= kpMin.x && fragCoord.x <= kpMax.x && fragCoord.y >= kpMin.y && fragCoord.y <= kpMax.y) {
+                    float ky = (fragCoord.y - kpMin.y) / (kpMax.y - kpMin.y);
+                    col = mix(pal.bg, pal.grid, 0.35);
+                    if (ky <= meterState.a) col = mix(col, mix(pal.turq, pal.lemon, quarterPulse), 0.9);
+                    if (abs(ky - 0.45) * (kpMax.y - kpMin.y) < 1.2) col = pal.lemon;
+                }
+                col = mix(col, pal.textDim, printStr16(ivec4(84,82,71,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(kpMax.x + 2.0, 0.5 * (kpMin.y + kpMax.y) - 4.0), 8.0));
+            }
+        }
+        // --- L3: LOG-FREQUENCY SPECTROGRAM ("dB" cleanly ABOVE colorbar scale) ---
+        else if (fragCoord.y >= l3Min.y && fragCoord.y <= l3Max.y) {
+            col = mix(col, pal.textDim, printStr16(ivec4(76,111,103,32), ivec4(83,112,101,99), ivec4(116,114,111,103), ivec4(114,97,109,0), fragCoord, vec2(L.col1L + 2.0, l3Max.y - 13.0), 11.5));
+            if (fragCoord.x < L.sPlotMin.x) {
+                for (int i = 0; i < 6; i++) {
+                    float yNorm = pow(float(i + 1) * 0.153846, 1.0 / curPow);
+                    if (yNorm >= 0.06 && yNorm <= 0.96) col = mix(col, pal.textDim, printInt(512 * (1 << i), 1, fragCoord, vec2(L.col1L + 2.0, L.sPlotMin.y + yNorm * sSize.y - 4.5), 9.0));
+                }
+                col = mix(col, pal.lemon, printStr16(ivec4(72,122,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(L.col1L + 6.0, L.sPlotMin.y - 4.0), 8.5));
+            } else if (fragCoord.x <= L.sPlotMax.x && fragCoord.y >= L.sPlotMin.y && fragCoord.y <= L.sPlotMax.y) {
+                vec2 sUV = (fragCoord - L.sPlotMin) / sSize;
+                vec4 buf = texture(iChannel0, vec2((fragCoord.x - L.sPlotMin.x + (R.x - L.leftPlotW)) / R.x, mix(0.01, 0.495, sUV.y)));
+                vec3 sCol = specColormap(buf.r, pal, themeId);
+                vec2 gridCoord = vec2(buf.a / R.x, sUV.y) * vec2(8.0, 5.0);
+                vec2 grid = abs(fract(gridCoord - 0.5) - 0.5) / max(vec2(fwidth(sUV.x * 8.0), fwidth(gridCoord.y)), vec2(1e-5));
+                col = mix(sCol, pal.grid, (1.0 - min(min(grid.x, grid.y), 1.0)) * 0.30);
+            } else {
+                float sliderX = L.sPlotMax.x + 3.0;
+                if (fragCoord.y >= L.sPlotMin.y && fragCoord.y <= L.sPlotMax.y) {
+                    col = mix(col, pal.grid, (1.0 - smoothstep(0.4, 1.1, abs(fragCoord.x - sliderX))) * 0.6);
+                    vec2 kd = abs(fragCoord - vec2(sliderX, mix(L.sPlotMin.y + 6.0, L.sPlotMax.y - 6.0, normY))) - vec2(3.0);
+                    col = mix(col, pal.lemon, 1.0 - smoothstep(-0.5, 0.5, max(kd.x, kd.y)));
+                }
+                vec2 barMin = vec2(L.sPlotMax.x + 8.0, L.sPlotMin.y);
+                vec2 barMax = vec2(L.sPlotMax.x + 17.0, L.sPlotMax.y);
+                if (fragCoord.x >= barMin.x && fragCoord.x <= barMax.x && fragCoord.y >= barMin.y && fragCoord.y <= barMax.y) {
+                    col = specColormap((fragCoord.y - barMin.y) / (barMax.y - barMin.y), pal, themeId);
+                }
+                // "dB" positioned cleanly ABOVE the colorbar & "0" mark
+                if (fragCoord.x >= barMin.x) {
+                    col = mix(col, pal.lemon, printStr16(ivec4(100,66,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(barMin.x, barMax.y + 6.0), 8.5));
+                }
+                if (fragCoord.x > barMax.x) {
+                    for (int i = 0; i <= 4; i++) col = mix(col, pal.textDim, printInt(-80 + i * 20, 1, fragCoord, vec2(barMax.x + 2.0, barMin.y + (float(i) * 0.25) * (barMax.y - barMin.y) - 4.0), 8.0));
+                }
+            }
+        }
+        #ifdef DEBUG_SYNC_LINE
+        if (savedDbgX > 0.0 && fragCoord.x >= L.leftPlotX0 && fragCoord.x <= L.leftPlotX1) {
+            float dbgX = clamp(savedDbgX, L.leftPlotX0, L.leftPlotX1);
+            if ((fragCoord.y >= wPlotMin.y && fragCoord.y <= wPlotMax.y) || (fragCoord.y >= bPlotMin.y && fragCoord.y <= bPlotMax.y) || (fragCoord.y >= L.sPlotMin.y && fragCoord.y <= L.sPlotMax.y)) {
+                col = mix(col, pal.lemon, (1.0 - smoothstep(0.4, 1.2, abs(fragCoord.x - dbgX))) * DEBUG_LINE_ALPHA);
+            }
+        }
+        #endif
+    }
+
+    // =========================================================
+    // 4. RIGHT COLUMN MODULES
+    // =========================================================
+    if (fragCoord.x >= L.col2L && fragCoord.x <= L.col2R && fragCoord.y >= L.workBot && fragCoord.y <= L.workTop) {
+        // --- R1: INSTANT WAVEFORM ("AMP" shifted slightly lower so it never touches Spectrum Bands title) ---
+        if (fragCoord.y >= L.iwMin.y - 4.0 && fragCoord.y <= L.iwMax.y) {
+            col = mix(col, pal.textDim, printStr16(ivec4(73,110,115,116), ivec4(97,110,116,32), ivec4(87,97,118,101), ivec4(0), fragCoord, vec2(L.iwMin.x + 2.0, L.iwMax.y - 13.0), 11.5));
+            vec2 iwSize = L.iwInMax - L.iwInMin;
+            for (int i = -1; i <= 1; i++) {
+                float py = L.iwInMin.y + (0.5 + float(i) * 0.38) * iwSize.y;
+                if (fragCoord.x < L.iwInMin.x) col = mix(col, pal.textDim, printFloat1(float(i) * 0.5, fragCoord, vec2(L.iwMin.x + 2.0, py - 4.5), 8.5));
+                else if (fragCoord.x <= L.iwInMax.x && fragCoord.y >= L.iwInMin.y) col = mix(col, pal.grid, (1.0 - smoothstep(0.4, 1.1, abs(fragCoord.y - py))) * (i == 0 ? 0.55 : 0.25));
+            }
+            if (fragCoord.x < L.iwInMin.x) {
+                col = mix(col, pal.lemon, printStr16(ivec4(65,77,80,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(L.iwMin.x + 4.0, L.iwInMin.y - 12.0), 8.0));
+            }
+            if (fragCoord.x >= L.iwInMin.x && fragCoord.x <= L.iwInMax.x && fragCoord.y >= L.iwInMin.y && fragCoord.y <= L.iwInMax.y) {
+                vec3 echo = tintEcho(texture(iChannel2, uv).rgb, pal, themeId);
+                col = (themeId == 1) ? mix(col, pal.turqDim, clamp(length(echo) * 0.7, 0.0, 0.7)) : (col + echo * 0.85);
+                float stepU = 0.00390625;
+                float u0 = floor(((fragCoord.x - L.iwInMin.x) / iwSize.x) * 256.0) * stepU;
+                float u1 = min(1.0, u0 + stepU);
+                vec2 p0 = L.iwInMin + vec2(u0, 0.5 + clamp(sampleWaveSmooth(iChannel0, R, u0) * 1.35, -0.96, 0.96) * 0.47) * iwSize;
+                vec2 p1 = L.iwInMin + vec2(u1, 0.5 + clamp(sampleWaveSmooth(iChannel0, R, u1) * 1.35, -0.96, 0.96) * 0.47) * iwSize;
+                col = mix(col, pal.lemon, 1.0 - smoothstep(0.85, 1.75, sdSegment(fragCoord, p0, p1)));
+            }
+        }
+        // --- R2: SPECTRUM BANDS ("dB" moved BELOW the scale so it never overlaps header) ---
+        else if (fragCoord.y >= L.spMin.y && fragCoord.y <= L.spMax.y) {
+            col = mix(col, pal.textDim, printStr16(ivec4(83,112,101,99), ivec4(116,114,117,109), ivec4(32,66,97,110), ivec4(100,115,0,0), fragCoord, vec2(L.spMin.x + 2.0, L.spMax.y - 13.0), 11.5));
+            vec2 spSize = L.spInMax - L.spInMin;
+            for (int i = 0; i <= 2; i++) {
+                float py = L.spInMin.y + (float(i) * 0.5) * spSize.y;
+                if (fragCoord.x < L.spInMin.x) col = mix(col, pal.textDim, printInt(-40 + i * 20, 1, fragCoord, vec2(L.spMin.x + 2.0, py - 4.5), 8.5));
+                else if (fragCoord.x <= L.spInMax.x) col = mix(col, pal.grid, (1.0 - smoothstep(0.4, 1.1, abs(fragCoord.y - py))) * 0.25);
+            }
+            // "dB" placed BELOW the -40..0 scale on the bottom-left axis
+            if (fragCoord.x < L.spInMin.x) {
+                col = mix(col, pal.lemon, printStr16(ivec4(100,66,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(L.spMin.x + 6.0, L.spInMin.y - 13.0), 8.0));
+            }
+            if (fragCoord.y < L.spInMin.y) {
+                float fy = L.spInMin.y - 11.0;
+                col = mix(col, pal.textDim, printStr16(ivec4(49,48,48,72), ivec4(122,0,0,0), ivec4(0), ivec4(0), fragCoord, vec2(L.spInMin.x + spSize.x * 0.08, fy), 8.0));
+                col = mix(col, pal.textDim, printStr16(ivec4(49,107,72,122), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(L.spInMin.x + spSize.x * 0.45, fy), 8.0));
+                col = mix(col, pal.textDim, printStr16(ivec4(49,48,107,72), ivec4(122,0,0,0), ivec4(0), ivec4(0), fragCoord, vec2(L.spInMin.x + spSize.x * 0.82, fy), 8.0));
+            }
+            if (fragCoord.x >= L.spInMin.x && fragCoord.x <= L.spInMax.x && fragCoord.y >= L.spInMin.y && fragCoord.y <= L.spInMax.y) {
+                vec2 fUV = (fragCoord - L.spInMin) / spSize;
+                float bars = float(FFT_BAR_COUNT);
+                float barX = fUV.x * bars;
+                int barIdx = int(floor(barX));
+                float barF = fract(barX);
+                float halfGap = clamp(FFT_BAR_GAP, 0.02, 0.80) * 0.5;
+                float aaW = 1.0 / max(spSize.x / bars, 2.0);
+                float barMask = smoothstep(halfGap - aaW, halfGap + aaW, barF) * smoothstep(1.0 - halfGap + aaW, 1.0 - halfGap - aaW, barF);
+                if (barMask > 0.0) {
+                    vec4 st = texelFetch(iChannel2, ivec2(barIdx, 0), 0);
+                    float rawNow = clamp(pow(sampleCachedFFT(iChannel0, R, warpFreq((float(barIdx) + 0.5) / bars)), 1.18), 0.0, 1.0);
+                    if (fUV.y <= st.r)   col = mix(col, pal.turqDim, barMask * 0.42);
+                    if (fUV.y <= rawNow) col = mix(col, mix(pal.turqDim, pal.turq, smoothstep(0.0, 0.85, fUV.y)), barMask * 0.92);
+                    float peakMask = (1.0 - smoothstep(0.8, 1.7, abs(fUV.y - st.g) * spSize.y)) * step(0.02, st.g);
+                    col = mix(col, pal.lemon, barMask * peakMask);
+                }
+            }
+        }
+        // --- R3: PHASE METER + RADIAL ANALYZER + UNIFORM VERTICAL SIDE SCALES ---
+        else if (fragCoord.y >= L.phMin.y && fragCoord.y <= L.phMax.y) {
+            col = mix(col, pal.textDim, printStr16(ivec4(80,104,97,115), ivec4(101,32,47,32), ivec4(82,97,100,105), ivec4(97,108,0,0), fragCoord, vec2(L.phMin.x + 2.0, L.phMax.y - 13.0), 11.5));
+            // Uniform left & right vertical scales matching R1 & R2 gutters
+            vec2 phScaleMin = vec2(L.phMin.x + 32.0, L.phInMin.y + 6.0);
+            vec2 phScaleMax = vec2(L.phMax.x - 8.0,  L.phInMax.y - 4.0);
+            float phScaleH = phScaleMax.y - phScaleMin.y;
+            for (int i = -1; i <= 1; i++) {
+                float py = phScaleMin.y + (0.5 + float(i) * 0.42) * phScaleH;
+                if (fragCoord.x < phScaleMin.x) {
+                    col = mix(col, pal.textDim, printFloat1(float(i), fragCoord, vec2(L.phMin.x + 2.0, py - 4.5), 8.5));
+                }
+                // Subtle side tick marks on both left & right edges
+                bool onLeftTick  = (fragCoord.x >= phScaleMin.x - 4.0 && fragCoord.x <= phScaleMin.x);
+                bool onRightTick = (fragCoord.x >= phScaleMax.x - 4.0 && fragCoord.x <= phScaleMax.x);
+                if (onLeftTick || onRightTick) {
+                    col = mix(col, pal.grid, (1.0 - smoothstep(0.4, 1.1, abs(fragCoord.y - py))) * 0.65);
+                }
+            }
+            if (fragCoord.x < phScaleMin.x) {
+                col = mix(col, pal.lemon, printStr16(ivec4(76,86,76,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, vec2(L.phMin.x + 4.0, phScaleMin.y - 10.0), 8.0));
+            }
+            if (fragCoord.x >= phScaleMin.x && fragCoord.x <= phScaleMax.x && fragCoord.y >= L.phInMin.y && fragCoord.y <= L.phInMax.y) {
+                vec2 pSize = vec2(phScaleMax.x - phScaleMin.x, L.phInMax.y - L.phInMin.y);
+                vec2 pCenter = vec2(0.5 * (phScaleMin.x + phScaleMax.x), 0.5 * (L.phInMin.y + L.phInMax.y));
+                float innerR = min(pSize.x, pSize.y) * 0.34;
+                vec2 pPx = fragCoord - pCenter;
+                float distPx = length(pPx);
+                float ang = atan(pPx.y, pPx.x);
+                float outerClearR = innerR * 1.48;
+                if (abs(pPx.x) > outerClearR * 0.65 && distPx > outerClearR * 0.85) {
+                    float sideY = clamp((fragCoord.y - L.phInMin.y) / pSize.y, 0.0, 1.0);
+                    float sideAmp = pow(sampleCachedFFT(iChannel0, R, clamp(warpFreq(sideY) + ((pPx.x < 0.0) ? 0.0 : 0.015), 0.0, 1.0)), 1.2);
+                    float sideSpan = max(pSize.x * 0.5 - outerClearR * 0.72, 10.0);
+                    float distFromEdge = (pPx.x < 0.0) ? (fragCoord.x - phScaleMin.x) : (phScaleMax.x - fragCoord.x);
+                    float cloudDepth = sideAmp * sideSpan * 0.85;
+                    if (distFromEdge <= cloudDepth) col = mix(col, pal.turqDim, aaDotGrid(fragCoord, 4.0, 0.9) * (1.0 - distFromEdge / max(cloudDepth, 1.0)) * 0.38);
+                }
+                float ring1 = 1.0 - smoothstep(0.5, 1.35, abs(distPx - innerR * 0.5));
+                float ring2 = 1.0 - smoothstep(0.5, 1.35, abs(distPx - innerR));
+                float axes  = (1.0 - smoothstep(0.5, 1.35, min(abs(pPx.x - pPx.y), abs(pPx.x + pPx.y)) * 0.7071)) * step(distPx, innerR);
+                col = mix(col, pal.grid, max(max(ring1 * 0.55, ring2 * 0.90), axes * 0.50));
+                col = mix(col, pal.textDim, printStr16(ivec4(43,49,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, pCenter + vec2(-6.0, innerR + 4.0), 9.0));
+                col = mix(col, pal.textDim, printStr16(ivec4(45,49,0,0), ivec4(0), ivec4(0), ivec4(0), fragCoord, pCenter + vec2(-6.0, -innerR - 13.0), 9.0));
+                col = mix(col, pal.textDim, drawCharAA(76, fragCoord, pCenter + vec2(-innerR * 0.85, innerR * 0.72), vec2(5.9, 9.5)));
+                col = mix(col, pal.textDim, drawCharAA(82, fragCoord, pCenter + vec2(innerR * 0.78, innerR * 0.72), vec2(5.9, 9.5)));
+                float rStart = innerR + 13.0;
+                float rMaxLen = innerR * 0.34;
+                if (distPx >= rStart - 1.0 && distPx <= rStart + rMaxLen + 1.0) {
+                    float barPos = fract(ang * 0.15915494 + 0.25) * RAD_BAR_COUNT;
+                    float barIdx = floor(barPos);
+                    float segF = fract(barPos);
+                    float halfGap = clamp(RAD_BAR_GAP, 0.02, 0.70) * 0.5;
+                    float segMask = smoothstep(halfGap - 0.04, halfGap + 0.04, segF) * smoothstep(1.0 - halfGap + 0.04, 1.0 - halfGap - 0.04, segF);
+                    float symAng = abs(((barIdx + 0.5) / RAD_BAR_COUNT) - 0.5) * 2.0;
+                    float rEnd = rStart + pow(sampleCachedFFT(iChannel0, R, warpFreq(symAng)), 1.15) * rMaxLen;
+                    if (distPx <= rEnd + 1.0 && segMask > 0.0) {
+                        float t = clamp((distPx - rStart) / max(rMaxLen, 1.0), 0.0, 1.0);
+                        vec3 rCol = (t > 0.72) ? pal.lemon : mix(pal.turqDim, pal.turq, smoothstep(0.0, 0.7, t));
+                        float aaEdge = smoothstep(rStart - 0.6, rStart + 0.6, distPx) * smoothstep(rEnd + 0.6, rEnd - 0.6, distPx);
+                        col = mix(col, rCol, segMask * aaEdge * 0.92);
+                    }
+                }
+                if (distPx <= innerR) {
+                    vec3 pTrail = tintEcho(texture(iChannel2, uv).rgb, pal, themeId);
+                    col = (themeId == 1) ? mix(col, pal.turq, clamp(length(pTrail), 0.0, 0.95)) : (col + pTrail * 0.95);
+                }
+            }
+        }
+    }
+
+    fragColor = vec4(col, 1.0);
+}
